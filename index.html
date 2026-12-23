@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Mirodil Qosimov portfoliosi</title>
+<meta name="claude:search" content="Portfolio of Mirodil Qosimov, a robotics teacher, engineer and developer. It shows nine projects with their real stage: the Together mobile app, the Andijan region heating monitoring system, an ESP32 automatic school bell with a working timetable demo, an Arduino sumo robot, an ESP32 noise monitor, AI waste sorting, Sentinel X1, robotics curricula and 3D printing. Portrait, interactive 3D models, technical skills, teaching approach, goals with a browser simulation of a planned ROS mobile robot, and a contact form, in Uzbek, Russian and English.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mirodil Qosimov: robototexnika o‘qituvchisi, muhandis va dasturchi. Arduino, ESP32, IoT va Flutter loyihalari, robototexnika ta’limi.">
+<meta name="theme-color" content="#07090c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mirodil Qosimov: robototexnika o‘qituvchisi, muhandis va dasturchi">
+<meta property="og:description" content="Arduino, ESP32, IoT va Flutter loyihalari, robototexnika ta’limi. Interaktiv 3D portfolio.">
+<!-- Domen olganingizdan keyin og:image manzilini to‘liq yozing: https://domeningiz/img/og.jpg -->
+<meta property="og:image" content="img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mirodil Qosimov","jobTitle":"Robotics Teacher and Engineer","sameAs":["https://github.com/mirodiljon","https://t.me/mirodiljon_qosimov"]}</script>
+<script>try{if(localStorage.getItem('rejim')=='light')document.documentElement.dataset.mode='light'}catch(e){}</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500..700&family=Science+Gothic:wdth,wght@100..125,500..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#about" data-t="skip">Asosiy matnga o‘tish</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#home" data-aria="n_home" aria-label="Bosh sahifa">
+    <svg viewBox="-1 0 52 22" width="52" height="22" aria-hidden="true"><path class="pl" d="M5 1H45L50 7L42 21H8L0 7Z"/><g class="mq"><path transform="translate(20.32 15.6) scale(0.0098 -0.0098)" d="M-512 0L-512 1000L-250 1000L-1 598L233 1000L512 1000L512 0L186 0L186 493L-18 135L-232 488L-232 0Z"/><path transform="translate(30.36 15.6) scale(0.0098 -0.0098)" d="M-443 789Q-443 925 -368 968Q-292 1012 -168 1012L166 1012Q291 1012 367 968Q443 925 443 789L443 219Q443 79 371 33Q321 2 244 -7L333 -201L55 -201L-26 -12L-168 -12Q-300 -12 -371 34Q-443 79 -443 219ZM-117 725L-117 275L117 275L117 725Z"/></g></svg>
+    <b>Mirodil Qosimov</b>
+  </a>
+  <nav id="menu" aria-label="Menyu">
+    <a class="only-small" href="#home" data-t="n_home">Bosh sahifa</a>
+    <a href="#about" data-t="n_about">Men haqimda</a>
+    <a href="#expertise" data-t="n_exp">Yo‘nalishlar</a>
+    <a href="#projects" data-t="n_proj">Loyihalar</a>
+    <a href="#skills" data-t="n_skills">Ko‘nikmalar</a>
+    <a href="#teaching" data-t="n_teach">Ta’lim</a>
+    <a href="#goals" data-t="n_goals">Maqsadlar</a>
+    <a href="#contact" data-t="n_contact">Aloqa</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Til / Язык / Language">
+    <button type="button" data-lang="uz" aria-pressed="true" title="O‘zbekcha">UZ</button>
+    <button type="button" data-lang="ru" aria-pressed="false" title="Русский">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+  </div>
+  <button type="button" class="ico" id="theme" aria-label="Yorug‘ rejim">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="moon" d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></svg>
+  </button>
+  <button type="button" class="ico burger" id="burger" aria-label="Menyu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<!-- ================= Bosh ekran ================= -->
+<section class="hero" id="home">
+  <div class="gl" id="heroGl" tabindex="0" role="application" aria-label="3D robot"></div>
+  <h1><span class="vh">Mirodil Qosimov</span><svg class="nm w" viewBox="0 0 1000 278" aria-hidden="true"><g transform="translate(72.3 131.0) scale(0.09532 -0.08770)"><path transform="translate(842 0)" d="M-842 0L-842 1000L-514 1000L24 462L523 1000L842 1000L842 0L500 0L500 595L-8 52L-550 589L-550 0Z"/><path transform="translate(1962 0)" d="M-171 0L-171 1000L171 1000L171 0Z"/><path transform="translate(3039 0)" d="M-798 0L-798 1000L446 1000Q573 1000 650 956Q727 911 727 774L727 544Q727 425 661 376Q595 328 477 323L338 323L798 0L305 0L-106 306L-455 306L-455 0ZM-455 574L330 574Q359 574 372 586Q385 599 385 625L385 676Q385 701 372 714Q359 728 330 728L-455 728Z"/><path transform="translate(4701.5 0)" d="M-789 784Q-789 921 -712 966Q-636 1010 -509 1010L508 1010Q635 1010 712 966Q789 921 789 784L789 224Q789 82 715 36Q642 -10 508 -10L-509 -10Q-643 -10 -716 36Q-789 83 -789 224ZM-446 716L-446 284L446 284L446 716Z"/><path transform="translate(6350 0)" d="M-773 0L-773 1000L175 1000Q320 1000 432 969Q544 939 620 877Q695 815 734 721Q773 627 773 500Q773 365 730 270Q687 175 609 115Q530 55 420 28Q309 0 175 0ZM-431 274L78 274Q168 274 234 285Q299 296 342 323Q385 349 405 394Q426 439 426 505Q426 569 405 611Q384 653 341 679Q298 704 232 715Q167 726 78 726L-431 726Z"/><path transform="translate(7383 0)" d="M-171 0L-171 1000L171 1000L171 0Z"/><path transform="translate(8317.5 0)" d="M-656 0L-656 1000L-314 1000L-314 285L656 285L656 0Z"/></g><g transform="translate(7.9 253.2) scale(0.10968 -0.09740)"><path transform="translate(670 0)" d="M-670 784Q-670 921 -594 966Q-518 1010 -391 1010L389 1010Q517 1010 593 966Q670 921 670 784L670 224Q670 82 597 36Q523 -10 389 -10L357 -10L454 -201L136 -201L47 -10L-391 -10Q-525 -10 -598 36Q-670 83 -670 224ZM-328 716L-328 284L328 284L328 716Z"/><path transform="translate(2077 0)" d="M-670 784Q-670 921 -594 966Q-518 1010 -391 1010L389 1010Q517 1010 593 966Q670 921 670 784L670 224Q670 82 597 36Q523 -10 389 -10L-391 -10Q-525 -10 -598 36Q-670 83 -670 224ZM-328 716L-328 284L328 284L328 716Z"/><path transform="translate(3439 0)" d="M-621 283L-294 320L-294 235L294 235L294 383L-322 383Q-387 383 -438 392Q-490 402 -526 427Q-562 453 -581 499Q-600 544 -600 616L-600 785Q-600 856 -579 899Q-559 943 -521 968Q-484 993 -432 1001Q-380 1010 -318 1010L328 1010Q391 1010 442 1002Q493 993 530 969Q567 944 587 901Q607 857 607 787L607 727L280 691L280 765L-273 765L-273 628L341 628Q404 628 455 619Q506 611 543 587Q580 562 601 519Q621 476 621 405L621 223Q621 79 547 34Q472 -10 341 -10L-343 -10Q-407 -10 -459 -1Q-511 9 -547 34Q-583 60 -602 105Q-621 150 -621 222Z"/><path transform="translate(4322 0)" d="M-171 0L-171 1000L171 1000L171 0Z"/><path transform="translate(5314.5 0)" d="M-713 0L-713 1000L-404 1000L11 495L402 1000L713 1000L713 0L371 0L371 545L-15 52L-421 542L-421 0Z"/><path transform="translate(6784 0)" d="M-670 784Q-670 921 -594 966Q-518 1010 -391 1010L389 1010Q517 1010 593 966Q670 921 670 784L670 224Q670 82 597 36Q523 -10 389 -10L-391 -10Q-525 -10 -598 36Q-670 83 -670 224ZM-328 716L-328 284L328 284L328 716Z"/><path transform="translate(8237.5 0)" d="M-151 0L-736 1000L-332 1000L20 372L366 1000L736 1000L166 0Z"/></g></svg><svg class="nm n" viewBox="0 0 1000 445" aria-hidden="true"><g transform="translate(55.3 213.9) scale(0.14410 -0.12060)"><path transform="translate(575.5 0)" d="M-575 0L-575 1000L-301 1000L1 545L289 1000L575 1000L575 0L249 0L249 515L-19 90L-296 510L-296 0Z"/><path transform="translate(1389.5 0)" d="M-163 0L-163 1000L163 1000L163 0Z"/><path transform="translate(2148 0)" d="M-521 0L-521 1000L156 1000Q282 1000 357 956Q433 913 433 777L433 572Q433 474 386 425Q340 376 253 362L236 362L521 0L132 0L-112 327L-195 327L-195 0ZM-195 575L56 575Q83 575 97 587Q111 599 111 625L111 688Q111 712 97 725Q83 738 56 738L-195 738Z"/><path transform="translate(3248 0)" d="M-525 788Q-525 924 -449 967Q-374 1011 -249 1011L248 1011Q373 1011 449 967Q525 924 525 788L525 220Q525 80 452 34Q380 -11 248 -11L-249 -11Q-381 -11 -453 35Q-525 80 -525 220ZM-198 727L-198 273L198 273L198 727Z"/><path transform="translate(4364.5 0)" d="M-532 0L-532 1000L47 1000Q159 1000 249 970Q338 940 401 879Q464 817 498 723Q532 629 532 500Q532 363 495 268Q458 173 393 113Q328 54 239 27Q151 0 47 0ZM-205 264L-9 264Q45 264 84 276Q123 288 149 317Q175 345 188 391Q200 438 200 506Q200 571 187 616Q174 660 148 687Q122 714 83 725Q44 736 -9 736L-205 736Z"/><path transform="translate(5122.5 0)" d="M-163 0L-163 1000L163 1000L163 0Z"/><path transform="translate(5766 0)" d="M-406 0L-406 1000L-79 1000L-79 282L406 282L406 0Z"/></g><g transform="translate(7.6 374.8) scale(0.15956 -0.12740)"><path transform="translate(443 0)" d="M-443 789Q-443 925 -368 968Q-292 1012 -168 1012L166 1012Q291 1012 367 968Q443 925 443 789L443 219Q443 79 371 33Q321 2 244 -7L333 -201L55 -201L-26 -12L-168 -12Q-300 -12 -371 34Q-443 79 -443 219ZM-117 725L-117 275L117 275L117 725Z"/><path transform="translate(1376 0)" d="M-443 789Q-443 925 -368 968Q-292 1012 -168 1012L166 1012Q291 1012 367 968Q443 925 443 789L443 219Q443 79 371 33Q298 -12 166 -12L-168 -12Q-300 -12 -371 34Q-443 79 -443 219ZM-117 725L-117 275L117 275L117 725Z"/><path transform="translate(2288.5 0)" d="M-419 283L-108 320L-108 227L108 227L108 386L-129 386Q-192 386 -243 396Q-294 405 -330 431Q-365 456 -384 501Q-403 546 -403 617L-403 789Q-403 858 -383 902Q-362 945 -326 969Q-289 993 -239 1002Q-189 1011 -130 1011L135 1011Q195 1011 244 1002Q294 994 330 970Q365 946 385 903Q405 860 405 791L405 728L99 693L99 773L-97 773L-97 624L141 624Q203 624 254 616Q305 607 342 584Q379 560 399 517Q419 474 419 404L419 220Q419 77 346 33Q273 -11 147 -11L-148 -11Q-212 -11 -262 -1Q-312 8 -347 33Q-382 58 -401 103Q-419 148 -419 219Z"/><path transform="translate(2934.5 0)" d="M-163 0L-163 1000L163 1000L163 0Z"/><path transform="translate(3685 0)" d="M-512 0L-512 1000L-250 1000L-1 598L233 1000L512 1000L512 0L186 0L186 493L-18 135L-232 488L-232 0Z"/><path transform="translate(4701 0)" d="M-443 789Q-443 925 -368 968Q-292 1012 -168 1012L166 1012Q291 1012 367 968Q443 925 443 789L443 219Q443 79 371 33Q298 -12 166 -12L-168 -12Q-300 -12 -371 34Q-443 79 -443 219ZM-117 725L-117 275L117 275L117 725Z"/><path transform="translate(5675 0)" d="M-126 0L-498 1000L-147 1000L15 443L174 1000L498 1000L132 0Z"/></g></svg></h1>
+  <div class="park" aria-hidden="true"><img src="img/robot.webp" alt="" width="900" height="800" loading="lazy"></div>
+  <div class="intro">
+    <p class="role" data-t="h_role">Robototexnika o‘qituvchisi, muhandis va dasturchi</p>
+    <p data-t="h_bio">Elektronika, Arduino, ESP32, IoT va dasturlash orqali amaliy texnologik yechimlar yaratishga qiziqaman.</p>
+    <div class="acts"><a class="btn" href="#projects" data-t="h_see">Loyihalarni ko‘rish</a><a class="btn alt" href="#contact" data-t="h_talk">Bog‘lanish</a></div>
+  </div>
+  <p class="hint need3d" data-t="h_hint">Maydonning istalgan joyiga bosing, robot o‘sha yerga boradi</p>
+</section>
+
+<!-- ================= Men haqimda ================= -->
+<section class="about pad" id="about">
+  <div class="me">
+    <figure class="portrait">
+      <div class="plate"></div>
+      <img src="img/portret.webp" width="710" height="773" data-alt="portret" alt="Mirodil Qosimov: qora kostyum va oq ko‘ylakda, kameraga qarab turibdi">
+      <figcaption><b>Mirodil Qosimov</b><span data-t="a_who">Robototexnika va IT yo‘nalishi o‘qituvchisi, MBSI School</span></figcaption>
+    </figure>
+    <div class="me-text">
+    <h2 data-t="a_h2">Men texnologiya, muhandislik va ta’lim kesishgan nuqtada faoliyat yuritaman</h2>
+    <p class="lead" data-t="a_lead">Maqsadim: texnologiyalarni amaliy yechimlarga aylantirish, yangi qurilmalar yaratish, dasturiy mahsulotlar ishlab chiqish va yosh avlodda muhandislik tafakkurini shakllantirish.</p>
+    </div>
+  </div>
+  <div class="gl gears" id="gears"><span data-t="a_g1">Texnologiya</span><span data-t="a_g2">Muhandislik</span><span data-t="a_g3">Ta’lim</span></div>
+  <div class="three">
+    <p data-t="a_p1">Dasturiy ta’minot yo‘nalishida Flutter, Dart, Supabase va zamonaviy AI coding vositalari yordamida mobil ilovalar ishlab chiqish ustida ishlayman.</p>
+    <p data-t="a_p2">Muhandislik yo‘nalishida Arduino va ESP32 asosidagi elektron qurilmalar, sensor tizimlari, avtomatlashtirish va IoT loyihalariga qiziqaman.</p>
+    <p data-t="a_p3">Robototexnika o‘qituvchisi sifatida o‘quvchilarga elektronika, mexanika va dasturlash asoslarini amaliy loyihalar orqali o‘rgatishga intilaman.</p>
+  </div>
+</section>
+
+<!-- ================= Yo‘nalishlar ================= -->
+<section class="exp pad" id="expertise">
+  <h2 data-t="e_h2">Olti yo‘nalish, bitta ish stoli</h2>
+  <div class="six">
+    <article><div class="gl mini" data-mini="robot"></div><div><h3 data-t="e1_h">Robototexnika va muhandislik</h3><p data-t="e1_p">Robototexnika tizimlari, mexanik modellar, motorlar, sensorlar va avtomatlashtirilgan qurilmalar bilan ishlash.</p></div></article>
+    <article><div class="gl mini" data-mini="pcb"></div><div><h3 data-t="e2_h">PCB dizayn</h3><p data-t="e2_p">Elektron sxemani bosma plataga aylantirish: detallarni joylashtirish, mis yo‘laklarni o‘tkazish va plata qatlamlarini loyihalash.</p></div></article>
+    <article><div class="gl mini" data-mini="iot"></div><div><h3 data-t="e3_h">Elektronika va IoT</h3><p data-t="e3_p">Elektron sxemalar, analog va raqamli sensorlar, simsiz aloqa va IoT yechimlari.</p></div></article>
+    <article><div class="gl mini" data-mini="app"></div><div><h3 data-t="e4_h">Dasturiy ta’minot</h3><p data-t="e4_p">Flutter va Dart yordamida mobil ilovalar yaratish, Supabase orqali backend va ma’lumotlar bazasi bilan ishlash.</p></div></article>
+    <article><div class="gl mini" data-mini="ai"></div><div><h3 data-t="e5_h">AI va avtomatlashtirish</h3><p data-t="e5_p">AI vositalari, kod yozuvchi agentlar, avtomatlashtirish va kompyuter ko‘rishi texnologiyalarini o‘rganish hamda amaliy loyihalarda qo‘llash.</p></div></article>
+    <article><div class="gl mini" data-mini="edu"></div><div><h3 data-t="e6_h">Robototexnika ta’limi</h3><p data-t="e6_p">LEGO WeDo, Arduino va Znatok asosida o‘quv dasturlari, amaliy mashg‘ulotlar va muhandislik loyihalarini ishlab chiqish.</p></div></article>
+  </div>
+</section>
+
+<!-- ================= Loyihalar ================= -->
+<section id="projects">
+  <div class="split pad head">
+    <h2 data-t="p_h2">Loyihalar</h2>
+    <p class="lead" data-t="p_lead">Har birining holati ochiq yozilgan: konsept, ishlab chiqish yoki amaliy ish.</p>
+  </div>
+
+  <!-- Together -->
+  <article class="to" id="p-together">
+    <div class="to-text">
+      <h3 class="big">Together</h3>
+      <p class="stat dev" data-t="st_together">Ishlab chiqilmoqda</p>
+      <p data-t="to_d">Ikki yaqin inson uchun mo‘ljallangan shaxsiy mobil ilova. Maqsadi: ikki foydalanuvchi o‘rtasida xavfsiz, qulay va xususiy raqamli muhit yaratish.</p>
+      <ol class="steps" id="toSteps">
+        <li><button type="button"><b data-t="to_1h">Kod</b><span data-t="to_1p">Bir tomon 6 belgili kod yaratadi. Kod 10 daqiqa amal qiladi.</span></button></li>
+        <li><button type="button"><b data-t="to_2h">So‘rov</b><span data-t="to_2p">Ikkinchi tomon kodni kiritib, so‘rov yuboradi.</span></button></li>
+        <li><button type="button"><b data-t="to_3h">Tasdiq</b><span data-t="to_3p">Bog‘lanish faqat birinchi tomon rozi bo‘lsa amalga oshadi.</span></button></li>
+        <li><button type="button"><b data-t="to_4h">Suhbat</b><span data-t="to_4p">Yozishmalar faqat shu ikki kishiga ko‘rinadi.</span></button></li>
+      </ol>
+      <p class="links"><a class="go" href="#together" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://github.com/mirodiljon/togetherapp">GitHub</a></p>
+    </div>
+    <div class="stage to-stage" data-stage="together">
+      <div class="gl" id="toGl"><img src="img/together/a4.webp" alt="Together: suhbat ekrani, yorug‘ rejim" width="309" height="669" loading="lazy"><img src="img/together/b4.webp" alt="Together: bosh sahifa, tungi rejim" width="309" height="669" loading="lazy"></div>
+      <p class="cap" id="toCap" aria-live="polite"></p>
+      <p class="note" data-t="to_note">Ekranlar ilovaning o‘zidan olingan, ismlar va xabarlar namuna.</p>
+    </div>
+  </article>
+
+  <!-- Andijon viloyati issiqlik monitoring tizimi -->
+  <article class="he" id="p-heat">
+    <div class="stage he-stage" data-stage="heat">
+      <div class="gl" id="heGl"><p class="he-tag" id="heTag"><b></b><span></span><i></i></p></div>
+      <div class="he-ui">
+        <button class="btn" id="heBtn" type="button" data-t="he_off">Kotyolni o‘chirish</button>
+        <ul class="ramp"><li><b data-t="he_s1">Ishlamayapti</b><span>20–40°</span></li><li><b data-t="he_s2">O‘rta</b><span>40–50°</span></li><li><b data-t="he_s3">Faol</b><span data-t="he_r3">50° dan yuqori</span></li></ul>
+      </div>
+      <p class="note" data-t="he_note">Harorat va holatlar namuna, real ma’lumotlar tizimning o‘zida. Istalgan tumanni bosing: kotyoli o‘chadi yoki yonadi.</p>
+    </div>
+    <div class="he-text">
+      <h3 class="big" data-t="he_h">Andijon viloyati issiqlik monitoring tizimi</h3>
+      <p class="stat work" data-t="st_heat">Onlayn veb-tizim</p>
+      <p data-t="he_d">Viloyatdagi qozonxonalar va bino xonalari haroratini real vaqtda kuzatadigan veb-tizim. ESP32 modullari ma’lumot yuboradi, tizim uni me’yor bilan solishtirib, qaysi kotyol ishlayotganini va qaysi bino sovuq qolganini ko‘rsatadi.</p>
+      <p class="links"><a class="go" href="#heat" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://issiqlik.yaxshihayot.uz" data-t="he_open">Tizimni ochish</a></p>
+    </div>
+  </article>
+
+  <!-- ESP32 avtoqo‘ng‘iroq -->
+  <article class="be" id="p-bell">
+    <div class="be-text">
+      <h3 class="big" data-t="be_h">ESP32 asosidagi avtoqo‘ng‘iroq</h3>
+      <p class="stat dev" data-t="st_bell">Ishlab chiqilmoqda</p>
+      <p data-t="be_d">Dars jadvali bo‘yicha qo‘ng‘iroqni o‘zi chaladigan qurilma. ESP32 vaqtni kuzatib boradi, dars boshlanganda va tugaganda qo‘ng‘iroqni yoqadi, bir necha soniyadan keyin o‘chiradi.</p>
+      <p class="links"><a class="go" href="#bell" data-t="p_page">Loyiha sahifasi</a></p>
+    </div>
+    <div class="stage be-stage" data-stage="bell">
+      <div class="gl" id="beGl"></div>
+      <div class="be-ui">
+        <p class="be-now" id="beNow"><b></b><span></span></p>
+        <button type="button" class="btn" id="beBtn" data-t="be_btn">Qo‘ng‘iroqni chalish</button>
+        <div class="day" id="beDay"><ol></ol><p class="needle"><output></output></p></div>
+        <p class="note" data-t="be_note">Vaqt tezlashtirilgan, jadval va qurilma ko‘rinishi namuna. Darsni tanlang yoki gumbazni bosing: qo‘ng‘iroq ovoz bilan chalinadi.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Sumo robot -->
+  <article class="su" id="p-sumo">
+    <div class="su-text">
+      <h3 class="big" data-t="su_h">Arduino sumo robot</h3>
+      <p class="stat dev" data-t="st_sumo">Muhandislik konsepti, ishlab chiqilmoqda</p>
+      <p data-t="su_d">Sensorlar yordamida raqibni aniqlash va belgilangan maydonda avtonom harakatlanish uchun mo‘ljallangan robot konsepsiyasi.</p>
+      <p class="links"><a class="go" href="#sumo" data-t="p_page">Loyiha sahifasi</a></p>
+    </div>
+    <div class="stage su-stage" data-stage="sumo">
+      <div class="gl" id="suGl"></div>
+      <ul class="parts l">
+        <li><button type="button" data-part="nano" data-side="l"><b>Arduino Nano</b><span data-t="su_nano">boshqaruv</span></button></li>
+        <li><button type="button" data-part="sonarL" data-side="l"><b>HC-SR04, 3 <i data-t="su_pc">ta</i></b><span data-t="su_sonar">raqibni aniqlash</span></button></li>
+        <li><button type="button" data-part="base" data-side="l"><b data-t="su_base">Shassi</b></button></li>
+        <li><button type="button" data-part="wheelL" data-side="l"><b data-t="su_wheel">G‘ildirak</b><span>68 mm</span></button></li>
+      </ul>
+      <ul class="parts r">
+        <li><button type="button" data-part="l298" data-side="r"><b>L298N</b><span data-t="su_l298">motor drayveri</span></button></li>
+        <li><button type="button" data-part="pot" data-side="r"><b data-t="su_pot">Potensiometr</b></button></li>
+        <li><button type="button" data-part="motorR" data-side="r"><b data-t="su_motor">TT DC motor</b><span>200 RPM</span></button></li>
+      </ul>
+      <label class="knob need3d"><span data-t="su_in">Yig‘ilgan</span><input type="range" id="suK" min="0" max="100" value="0" data-aria="su_k" aria-label="Qismlarga ajratish"><span data-t="su_out">Ajratilgan</span></label>
+      <p class="note need3d" data-t="su_note">Bu 3D model, tayyor qurilma fotosurati emas.</p>
+    </div>
+  </article>
+
+  <!-- Shovqin monitoringi -->
+  <article class="no" id="p-noise">
+    <div class="split pad">
+      <div>
+        <h3 class="big" data-t="no_h">ESP32 shovqin monitoringi</h3>
+        <p class="stat idea" data-t="st_noise">Prototip konsepti</p>
+      </div>
+      <div>
+        <p data-t="no_d">Xonadagi shovqin darajasini kuzatish va belgilangan chegaraga yetganda Telegram orqali ogohlantirish yuborishga mo‘ljallangan IoT tizimi.</p>
+        <p class="links"><a class="go" href="#noise" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+    </div>
+    <div class="stage no-stage" data-stage="noise">
+      <div class="gl" id="noGl"></div>
+      <div class="tg" id="tg" role="status"><b>Telegram bot</b><span id="tgText"></span></div>
+      <div class="no-ui need3d">
+        <button type="button" class="btn" id="noBtn" data-t="no_btn">Shovqin qilish</button>
+        <label class="lim"><span><i data-t="no_lim">Chegara</i> <output id="noL">2400</output></span><input type="range" id="noK" min="900" max="3800" step="50" value="2400"></label>
+        <p class="now"><i data-t="no_now">Mikrofon</i> <output id="noV">420</output></p>
+        <p class="note" data-t="no_note">Maydonga bosing: ovoz o‘sha yerdan tarqaladi. Bu brauzerdagi simulyatsiya, real o‘lchov emas.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Qolgan to‘rtta loyiha -->
+  <div class="four pad">
+    <article id="p-waste">
+      <div class="stage mist" data-stage="waste">
+        <div class="gl" id="waGl"></div>
+        <ol class="flow4" id="waS"><li data-t="wa_1">Tasvir olish</li><li data-t="wa_2">Obyektni tanish</li><li data-t="wa_3">Toifalash</li><li data-t="wa_4">Aqlli boshqaruv</li></ol>
+      </div>
+      <h3 data-t="wa_h">AI asosida chiqindilarni saralash</h3>
+      <p class="stat idea" data-t="st_waste">Loyiha konsepti</p>
+      <p data-t="wa_d">Kamera orqali chiqindilarni aniqlash va ularni turli toifalarga ajratish konsepsiyasi.</p>
+      <p class="links"><a class="go" href="#waste" data-t="p_page">Loyiha sahifasi</a></p>
+    </article>
+    <article id="p-sentinel">
+      <div class="stage haze" data-stage="sentinel">
+        <div class="gl" id="seGl"></div>
+        <ul class="parts mini l"><li><span data-part="modul" data-side="l" data-t="se_m">Elektron modullar</span></li><li><span data-part="korpus" data-side="l" data-t="se_k">Korpus</span></li></ul>
+        <ul class="parts mini r"><li><span data-part="dastur" data-side="r" data-t="se_d2">Dasturiy qatlam</span></li><li><span data-part="plata" data-side="r" data-t="se_p">Kontroller platasi</span></li></ul>
+      </div>
+      <h3>Sentinel X1</h3>
+      <p class="stat idea" data-t="st_sentinel">Konsept ishlab chiqilmoqda</p>
+      <p data-t="se_d">Turli elektron modullar, mikrokontrollerlar va dasturiy imkoniyatlarni birlashtiruvchi portativ elektronika platformasi konsepsiyasi.</p>
+      <p class="links"><a class="go" href="#sentinel" data-t="p_page">Loyiha sahifasi</a></p>
+    </article>
+    <article id="p-printing">
+      <div class="stage haze" data-stage="printing">
+        <div class="gl" id="prGl"></div>
+        <label class="knob need3d"><span><i data-t="pr_l">Qatlam</i> <output id="prV">0</output></span><input type="range" id="prK" min="0" max="64" value="0"></label>
+      </div>
+      <h3 data-t="pr_h">3D chop etish va prototiplash</h3>
+      <p class="stat work" data-t="st_printing">Amaliy yo‘nalish</p>
+      <p data-t="pr_d">Mexanik qismlar, robototexnika detallari va prototiplarni FDM usulida chop etish. Printer: Creality Ender 3 V3 SE.</p>
+      <p class="links"><a class="go" href="#printing" data-t="p_page">Loyiha sahifasi</a></p>
+    </article>
+    <article id="p-education">
+      <div class="stage mist" data-stage="education">
+        <div class="gl course" id="edGl"><p><b>LEGO WeDo</b><span data-t="ed_1">72 mavzu</span></p><p><b data-t="ed_2h">Arduino, 5-sinf</b><span data-t="ed_2">64 mavzu</span></p><p><b data-t="ed_3h">Arduino, 6-sinf</b><span data-t="ed_3">64 mavzu</span></p></div>
+        <p class="note need3d" data-t="ed_note">Har bir tugma bitta mavzu.</p>
+      </div>
+      <h3 data-t="ed_h">Robototexnika o‘quv dasturlari</h3>
+      <p class="stat dev" data-t="st_education">O‘quv dasturi ishlab chiqilmoqda</p>
+      <p data-t="ed_d">Turli yoshdagi o‘quvchilar uchun robototexnika va muhandislik o‘quv dasturlari: LEGO WeDo, Arduino va Znatok.</p>
+      <p class="links"><a class="go" href="#education" data-t="p_page">Loyiha sahifasi</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= Ko‘nikmalar ================= -->
+<section class="skills pad" id="skills">
+  <div class="split">
+    <h2 data-t="sk_h2">Ko‘nikmalarim bitta platada</h2>
+    <p class="lead" data-t="sk_lead">Har bir pinda men ishlatadigan yoki o‘rganayotgan bitta vosita bor.</p>
+  </div>
+  <div class="gl board" id="board">
+    <div class="pins l">
+      <h3 data-t="sk_g1">Dasturlash tillari</h3>
+      <ul><li><span data-c="a">C / C++ (Arduino)</span></li><li><span data-c="a">Dart (Flutter)</span></li><li><span data-c="a">SQL</span></li></ul>
+      <h3 data-t="sk_g2">Qurilmalar va embedded</h3>
+      <ul><li><span data-c="b">Arduino Nano</span></li><li><span data-c="b">ESP32</span></li><li><span data-c="b">ESP32-CAM</span></li><li><span data-c="b">HC-SR04</span></li><li><span data-c="b">MAX4466</span></li><li><span data-c="b" data-t="sk_sens">Sensorlar va aktuatorlar</span></li><li><span data-c="b" data-t="sk_drv">Motor drayverlari</span></li><li><span data-c="b" data-t="sk_proto">Elektron prototiplash</span></li></ul>
+      <h3 data-t="sk_g3">Dasturlar va freymvorklar</h3>
+      <ul><li><span data-c="c">Flutter</span></li><li><span data-c="c">Supabase</span></li><li><span data-c="c">PostgreSQL</span></li><li><span data-c="c">Git</span></li><li><span data-c="c">GitHub</span></li><li><span data-c="c">Visual Studio Code</span></li><li><span data-c="c">Arduino IDE</span></li></ul>
+    </div>
+    <div class="pins r">
+      <h3 data-t="sk_g4">Operatsion tizimlar</h3>
+      <ul><li><span data-c="c">Windows 11</span></li><li><span data-c="c">Linux Mint</span></li><li><span data-c="c">Kali Linux</span></li><li><span data-c="c">Ubuntu</span></li><li><span data-c="c">Debian</span></li></ul>
+      <h3 data-t="sk_g5">AI vositalari</h3>
+      <ul><li><span data-c="b">GitHub Copilot</span></li><li><span data-c="b">Claude</span></li><li><span data-c="b">OpenCode</span></li><li><span data-c="b">OpenRouter</span></li><li><span data-c="b">Google AI Studio</span></li><li><span data-c="b">Perplexity AI</span></li></ul>
+      <h3 data-t="sk_g6">Boshqa texnologiyalar</h3>
+      <ul><li><span data-c="a" data-t="sk_3d">3D chop etish</span></li><li><span data-c="a" data-t="sk_net">Kompyuter tarmoqlari</span></li><li><span data-c="a" data-t="sk_lin">Linux administratsiyasi</span></li><li><span data-c="a">IoT</span></li><li><span data-c="a" data-t="sk_ai">AI yordamida dasturlash</span></li><li><span data-c="d" data-t="sk_cv">Kompyuter ko‘rishi (o‘rganilmoqda)</span></li><li><span data-c="d" data-t="sk_gnd">GND: doimiy o‘rganish</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Ta’lim ================= -->
+<section class="teach pad" id="teaching">
+  <div class="split">
+    <h2><span data-t="te_h2a">Yasab o‘rganamiz.</span> <span data-t="te_h2b">Sinab tushunamiz.</span> <span data-t="te_h2c">Yaratib yangilik qilamiz.</span></h2>
+    <p data-t="te_p">Robototexnika ta’limida nazariy bilimlarni amaliy mashg‘ulotlar bilan birlashtirishga e’tibor beraman. O‘quvchilarni tayyor modellarni takrorlashdan ko‘ra, mustaqil fikrlash, loyihalash, tajriba qilish va o‘z qurilmalarini yaratishga yo‘naltirishni muhim deb bilaman.</p>
+  </div>
+  <div class="gl bridge" id="bridge"><p class="cap" id="brCap" aria-live="polite"></p></div>
+  <ol class="six-steps" id="brSteps">
+    <li><button type="button" data-t="te_1">Muammoni tushunish</button></li>
+    <li><button type="button" data-t="te_2">G‘oya ishlab chiqish</button></li>
+    <li><button type="button" data-t="te_3">Qurilma yoki modelni loyihalash</button></li>
+    <li><button type="button" data-t="te_4">Yig‘ish va dasturlash</button></li>
+    <li><button type="button" data-t="te_5">Sinovdan o‘tkazish</button></li>
+    <li><button type="button" data-t="te_6">Tahlil qilish va takomillashtirish</button></li>
+  </ol>
+  <div class="areas">
+    <h3 data-t="te_ah">Nimalarni o‘rgataman</h3>
+    <p data-t="te_a">LEGO WeDo robototexnikasi, Arduino dasturlash, elektronika asoslari, mexanika muhandisligi, muhandislik loyihalari, sensorlar va mikrokontrollerlar, amaliy masalalar yechish.</p>
+  </div>
+</section>
+
+<!-- ================= Maqsadlar ================= -->
+<section class="goals" id="goals">
+  <div class="split pad head">
+    <h2 data-t="go_h2">Keyingi maqsadlarim</h2>
+    <p class="lead" data-t="go_v">G‘oyalarni amaliy texnologiyalarga aylantirish va chinakam foyda keltiradigan yechimlar yaratish istagidaman.</p>
+  </div>
+  <div class="ros need3d" id="ros">
+    <div class="gl" id="roGl"><p class="ro-tag" id="roTag"></p></div>
+    <p class="ro-state" id="roState" data-st="plan"><b>Yo‘l hisoblanmoqda</b><em id="roGoal"></em><span data-t="ro_sim">Brauzerdagi simulyatsiya</span></p>
+    <div class="ro-view" role="group" data-aria="ro_view" aria-label="Ko‘rinish"><button type="button" id="roA" aria-pressed="true" data-t="ro_a">Robot</button><button type="button" id="roB" aria-pressed="false" data-t="ro_b">Xarita</button></div>
+    <dl class="hud" id="roHud">
+      <div><dt><i>/scan</i> <span data-t="ro_1">eng yaqin to‘siq</span></dt><dd><output>0.00</output> m</dd></div>
+      <div><dt><i>/odom</i> <span data-t="ro_2">joylashuv</span></dt><dd><output>0.00</output> <output>0.00</output> m</dd></div>
+      <div><dt><i>/map</i> <span data-t="ro_3">xarita</span></dt><dd><output>0</output> %</dd></div>
+      <div><dt><i>/cmd_vel</i> <span data-t="ro_4">tezlik</span></dt><dd><output>0.00</output> m/s</dd></div>
+    </dl>
+  </div>
+  <p class="note need3d ro-hint pad-x" data-t="ro_hint">Pastdagi maqsadni tanlang yoki xonaning istalgan joyiga bosing: robot yo‘lni o‘zi topib, o‘sha yerga boradi.</p>
+  <div class="three pad-x" id="goalList">
+    <div><h3 data-t="go_g1">Muhandislik</h3><ul>
+      <li><button type="button" data-g="m" data-t="go_1">Murakkab robototexnika tizimlarini ishlab chiqish</button></li>
+      <li><button type="button" data-g="m" data-t="go_2">Arduino va ESP32 asosidagi professional IoT qurilmalar yaratish</button></li>
+      <li><button type="button" data-g="m" data-t="go_3">AI va kompyuter ko‘rishini embedded tizimlar bilan birlashtirish</button></li>
+      <li><button type="button" data-g="m" data-t="go_6">3D chop etish va prototiplash imkoniyatlarini rivojlantirish</button></li></ul></div>
+    <div><h3 data-t="go_g2">Dasturiy mahsulotlar</h3><ul>
+      <li><button type="button" data-g="p" data-t="go_4">Together ilovasini to‘liq mahsulotga aylantirish</button></li>
+      <li><button type="button" data-g="p" data-t="go_5">O‘z dasturiy mahsulotlarim va muhandislik loyihalarim portfelini kengaytirish</button></li>
+      <li><button type="button" data-g="p" data-t="go_9">AI yordamida dasturiy ta’minot ishlab chiqish jarayonlarini takomillashtirish</button></li></ul></div>
+    <div><h3 data-t="go_g3">Ta’lim</h3><ul>
+      <li><button type="button" data-g="e" data-t="go_7">Robototexnika bo‘yicha zamonaviy o‘quv dasturlarini yaratish</button></li>
+      <li><button type="button" data-g="e" data-t="go_8">Yosh muhandislar va ixtirochilarni tayyorlash</button></li></ul></div>
+  </div>
+  <div class="ro-text pad-x">
+    <div>
+      <h3 class="big" data-t="ro_h">ROS’da ishlaydigan mobil robot</h3>
+      <p class="stat idea" data-t="ro_st">Rejalashtirilgan</p>
+    </div>
+    <div>
+      <p data-t="ro_p">Murakkab robototexnika tizimlari sari keyingi qadamim: ROS (Robot Operating System) asosida o‘zi yuradigan robot. Lidar xonani o‘lchaydi, robot xarita chizadi, yo‘lni hisoblaydi va to‘siqlarni aylanib o‘tib, belgilangan joyga boradi.</p>
+      <p class="note need3d" data-t="ro_note">Yuqoridagi sahna brauzerdagi simulyatsiya: lidar o‘lchovi, xarita va yo‘l shu sahifada hisoblanadi. Bu real qurilma emas.</p>
+    </div>
+    <ol class="nodes" id="roNodes">
+      <li><b>Lidar</b><i>/scan</i><span data-t="ro_n1">masofani o‘lchaydi</span></li>
+      <li><b>SLAM</b><i>/map</i><span data-t="ro_n2">xarita chizadi</span></li>
+      <li><b data-t="ro_n3h">Navigatsiya</b><i>/plan</i><span data-t="ro_n3">yo‘lni topadi</span></li>
+      <li><b data-t="ro_n4h">Boshqaruv</b><i>/cmd_vel</i><span data-t="ro_n4">tezlikni beradi</span></li>
+      <li><b data-t="ro_n5h">Motorlar</b><i>/odom</i><span data-t="ro_n5">yuradi, bosib o‘tgan yo‘lini aytadi</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= Aloqa ================= -->
+<section class="contact pad" id="contact">
+  <div class="co-text">
+    <h2 data-t="co_h2">Keling, birga foydali narsa quramiz</h2>
+    <p data-t="co_p">Men robototexnika, muhandislik, dasturlash va texnologik loyihalar bo‘yicha hamkorlik va yangi imkoniyatlarga ochiqman.</p>
+    <form id="form" novalidate>
+      <label for="ism" data-t="co_name">Ismingiz</label>
+      <input id="ism" name="ism" autocomplete="name" maxlength="60" required>
+      <label for="xabar" data-t="co_msg">Loyihangiz yoki taklifingiz</label>
+      <textarea id="xabar" name="xabar" rows="4" maxlength="900" required></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <div class="acts"><a class="btn" id="send" href="https://t.me/mirodiljon_qosimov" target="_blank" rel="noopener" data-t="co_send">Telegramda ochish</a><button class="btn alt" type="button" id="copy" data-t="co_copy">Nusxa olish</button></div>
+      <p class="note" id="sent" role="status" data-t="co_note">Xabar Telegramda tayyor holda ochiladi, yuborish tugmasini o‘sha yerda bosasiz.</p>
+    </form>
+  </div>
+  <div class="co-side">
+    <div class="gl" id="guest"></div>
+    <ul class="soc">
+      <li><a href="https://t.me/mirodiljon_qosimov"><b>Telegram</b><span>@mirodiljon_qosimov</span></a></li>
+      <li><a href="https://github.com/mirodiljon"><b>GitHub</b><span>mirodiljon</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- Loyiha sahifalari shu yerda ochiladi (js/app.js, matnlar js/content.js ichida) -->
+<main id="page" hidden></main>
+
+<footer class="foot pad">
+  <p lang="en">Ideas into Engineering. Learning into Innovation.</p>
+  <p>Mirodil Qosimov, 2026</p>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+<!-- Claude artifact ichida sahifa yangilanganda yozilgan matnni tiklaydi; boshqa hostingda zarari yo‘q -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

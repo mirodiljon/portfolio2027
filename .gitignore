@@ -1,0 +1,14 @@
+# Kalit va parollar hech qachon saqlanmaydi
+.env
+.env.*
+*.pem
+*.key
+
+# O‘rnatilgan paketlar, sinov natijalari va arxivlar
+node_modules/
+tests/natija/
+*.zip
+
+# Tizim fayllari
+.DS_Store
+Thumbs.db
