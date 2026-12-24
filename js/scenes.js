@@ -217,11 +217,13 @@ window.Sahna = (() => {
 
   function tick(now) {
     raf = 0; let any = false; if (!calm.matches) pace(now - last);
-    const dt = clamp((now - last) / 1000, .001, .05); last = now;
+    const dt = clamp((now - last) / 1000, .001, .05); last = now; let one = false;
     for (const v of views) if (v.on && v.ready) {
-      any = true;
-      if (calm.matches && !v.dirty) continue;
-      const moved = v.update ? v.update(calm.matches ? 0 : dt, now / 1000) : false;
+      // tinch turgan sahna faqat bir marta chiziladi, bir kadrda bittadan ko‘p emas
+      if (v.rest) { if (!v.dirty) continue; any = true; if (one) continue; one = true; }
+      any = true; const still = calm.matches || v.rest; if (still && !v.dirty) continue;
+      // har bir sahnaning o‘z soati bor: to‘xtab turib, davom etganda model sakrab ketmaydi
+      if (!still) v.time += dt; const moved = v.update ? v.update(still ? 0 : dt, v.time) : false;
       if (moved || v.dirty) { v.dirty = false; paint(v); }
     }
     if (any) raf = requestAnimationFrame(tick);
@@ -229,28 +231,41 @@ window.Sahna = (() => {
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 
   function paint(v) {
-    const r = v.r || lab, W = v.canvas.width, H = v.canvas.height; if (W < 8 || H < 8) return;
+    const r = v.r || lab, W = v.px.x, H = v.px.y, k = v.canvas; if (W < 8 || H < 8) return; if (!v.drawn) { v.drawn = true; k.classList.add('drawn'); }
     r.shadowMap.needsUpdate = !!v.fresh || !v.still && (slow < 2 || (v.n = !v.n)); v.fresh = false;   // soya faqat harakat bo‘lsa yangilanadi
     if (v.r) { shoot(r, v, W, H); return; }
     // bitta umumiy WebGL konteksti: sahna chiziladi, so‘ng kerakli kanvasga ko‘chiriladi
     const c = lab.domElement; if (c.width < W || c.height < H) lab.setSize(Math.max(c.width, W), Math.max(c.height, H), false);
-    shoot(lab, v, W, H); v.ctx.clearRect(0, 0, W, H); v.ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H);
+    // kanvas o‘lchami faqat yangi kadr tayyor bo‘lganda o‘zgaradi: orada bo‘sh joy ko‘rinib qolmaydi
+    shoot(lab, v, W, H); if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } else v.ctx.clearRect(0, 0, W, H); v.ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H);
+    if (v.hem || v.foot) hem(v.ctx, v.hem, v.foot, ...v.vis);
+  }
+
+  // karusel plastinasida sahnaning chap cheti matn tomonga, pastki cheti tugmalar tomonga asta so‘nadi
+  function hem(x, l, b, W, H) {
+    x.globalCompositeOperation = 'destination-out';
+    for (const [k, line, box] of [[l, [0, 0, W * l, 0], [0, 0, W * l, H]], [b, [0, H, 0, H - H * b], [0, H - H * b, W, H * b]]]) {
+      if (!k) continue; const g = x.createLinearGradient(...line); for (const [s, a] of [[0, 1], [.25, .86], [.5, .5], [.75, .14], [1, 0]]) g.addColorStop(s, `rgba(0,0,0,${a})`);
+      x.fillStyle = g; x.fillRect(...box);
+    }
+    if (b) x.fillRect(0, H, W, 99);
+    x.globalCompositeOperation = 'source-over';
   }
 
   // el ichida kanvas ochadi. build(v) sahnani birinchi ko‘ringanda quradi
   function view(el, build, own = false) {
     const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); el.prepend(canvas);
-    const v = { el, canvas, on: false, dirty: true, scene: new T.Scene(), cam: new T.PerspectiveCamera(26, 1, 1, 600), built: false, ready: false, w: 0, h: 0, ao: 1.2, soft: new T.Vector4(), px: new T.Vector2(1, 1) };
+    const v = { el, canvas, on: false, dirty: true, rest: false, time: 0, scene: new T.Scene(), cam: new T.PerspectiveCamera(26, 1, 1, 600), built: false, ready: false, w: 0, h: 0, ao: 1.2, soft: new T.Vector4(), px: new T.Vector2(1, 1) };
     v.scene.fog = new T.Fog(0x000000, 1e8, 1e9);
     if (own) v.r = renderer(canvas);
     else { if (!lab) { lab = renderer(document.createElement('canvas')); lab.setSize(16, 16, false); } v.ctx = canvas.getContext('2d'); }
     const size = () => {
       const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
       // o‘lcham 16 pikselga yaxlitlanadi: qo‘shni sahnalar bitta kadr to‘plamini ishlatadi
-      const d = dprMax(), W = Math.ceil(w * d / 16) * 16, H = Math.ceil(h * d / 16) * 16; v.w = W / d; v.h = H / d; v.dpr = d; canvas.style.width = v.w + 'px'; canvas.style.height = v.h + 'px'; v.px.set(W, H);
-      // sahifa chetiga tegmagan tomonda pol so‘nib boradi, kesik chiziq ko‘rinmaydi
-      const b = el.getBoundingClientRect(), box = el.closest('.mist,.haze,.arena'); v.soft.set(box || b.left < 3 ? 0 : .13, box || b.right > innerWidth - 18 ? 0 : .13, own ? 0 : .2, own || el.matches('.arena') ? 0 : .24);
-      if (v.r) v.r.setSize(W, H, false); else { canvas.width = W; canvas.height = H; }
+      const d = dprMax(), W = Math.ceil(w * d / 16) * 16, H = Math.ceil(h * d / 16) * 16; v.w = W / d; v.h = H / d; v.dpr = d; canvas.style.width = v.w + 'px'; canvas.style.height = v.h + 'px'; v.px.set(W, H); v.vis = [w * d, h * d];
+      // sahifa chetiga tegmagan tomonda pol so‘nib boradi, kesik chiziq ko‘rinmaydi. Karusel plastinasida faqat matn tomoni so‘nadi
+      const b = el.getBoundingClientRect(), card = el.closest('.card'), box = card || el.matches('.arena'); v.soft.set(card ? (card.clientWidth - w > 40 ? .13 : 0) : box || b.left < 3 ? 0 : .13, box || b.right > innerWidth - 18 ? 0 : .13, own ? 0 : .2, own || el.matches('.arena') ? 0 : .24); const part = card && card.clientWidth - w > 40; v.hem = card && innerWidth > 1023 && v.fade ? v.fade[+!part] : 0; v.foot = card && v.toe && (part || innerWidth < 1024) ? v.toe : 0;
+      if (v.r) v.r.setSize(W, H, false); else if (!v.on && v.drawn && Math.abs(canvas.width / canvas.height - W / H) > .03) v.drawn = false;
       if (v.built) { v.cam.aspect = v.w / v.h; v.fit && v.fit(w, h); v.cam.updateProjectionMatrix(); v.dirty = v.fresh = true; if (v.on) wake(); }
     };
     v.refresh = () => { if (v.built) size(); };
@@ -258,15 +273,28 @@ window.Sahna = (() => {
     const start = () => {
       v.built = true; build(v); size(); skin(v); const r = v.r || lab, go = () => { v.ready = true; v.dirty = v.fresh = true; el.classList.add('live'); v.onReady && v.onReady(); if (v.on) wake(); };
       // shaderlar orqa fonda tayyorlanadi, sahifa qotib qolmaydi
-      try { r.setRenderTarget(targets(r, canvas.width, canvas.height).main); const p = r.compileAsync(v.scene, v.cam); r.setRenderTarget(null); Promise.race([p, new Promise(k => setTimeout(k, 4000))]).then(go, go); } catch { go(); }
+      try { r.setRenderTarget(targets(r, v.px.x, v.px.y).main); const p = r.compileAsync(v.scene, v.cam); r.setRenderTarget(null); Promise.race([p, new Promise(k => setTimeout(k, 4000))]).then(go, go); } catch { go(); }
     };
-    const seen = es => {
-      v.on = es[es.length - 1].isIntersecting;
-      if (v.on && !v.built) start();
-      else if (v.on && !own) size();
-      else if (!v.on && v.built && !own) { canvas.width = canvas.height = 1; v.scene.traverse(o => { const h = o.isDirectionalLight && o.shadow; if (h && h.map) { h.map.dispose(); h.map = null; } }); }
-      if (v.on) { v.dirty = v.fresh = true; wake(); }
+    let near = false, mode = null;
+    // ekrandan chiqqan sahna xotirani bo‘shatadi. Karuselda uning o‘rnida kichik surati qoladi
+    const drop = () => {
+      const s = mode === null || !v.drawn ? 0 : Math.min(1, 640 / canvas.width);
+      if (!s) canvas.width = canvas.height = 1;
+      else if (s < 1) { const k = document.createElement('canvas'); k.width = canvas.width * s; k.height = canvas.height * s; k.getContext('2d').drawImage(canvas, 0, 0, k.width, k.height); canvas.width = k.width; canvas.height = k.height; v.ctx.drawImage(k, 0, 0); }
+      v.scene.traverse(o => { const h = o.isDirectionalLight && o.shadow; if (h && h.map) { h.map.dispose(); h.map = null; } });
     };
+    const turn = on => {
+      v.on = on;
+      if (on && !v.built) start();
+      else if (on && !own) size();
+      else if (!on && v.built && !own) drop();
+      if (on) { v.dirty = v.fresh = true; wake(); }
+    };
+    const seen = es => { near = es[es.length - 1].isIntersecting; if (mode === null) turn(near); };
+    // karuseldagi sahnani karusel boshqaradi: 2 harakatda, 1 bitta kadrda tinch, 0 o‘chiq, null odatdagidek (ekranga chiqsa yonadi)
+    v.stage = m => { if (m === mode) return; mode = m; v.rest = m === 1; const on = m === null ? near : m > 0; if (on !== v.on) turn(on); else if (on) wake(); };
+    // bo‘sh vaqtda oldindan tayyorlash: birinchi chaqiruvda quriladi, keyingisida bitta surati olinadi. Hammasi bitgan bo‘lsa true
+    v.prepare = () => { if (!v.built) start(); else if (v.ready && !v.drawn && !v.on) { size(); v.update && v.update(0, v.time); paint(v); drop(); } return !!v.drawn; };
     // sahifa boshqa sayt ichida ochilganda chegara faqat root ko‘rsatilsa ishlaydi
     let io; try { io = new IntersectionObserver(seen, { root: document, rootMargin: '160px' }); } catch { io = new IntersectionObserver(seen, { rootMargin: '160px' }); }
     io.observe(el);
@@ -280,7 +308,7 @@ window.Sahna = (() => {
     if (v.pool) { v.pool.fa.value.set(n ? '#46545f' : '#ffffff').multiplyScalar(n ? .8 : .95); v.pool.fl.value.set(n ? '#6fdcff' : '#3f6f86').multiplyScalar(n ? .16 : .5); v.pool.fs.value = n ? .93 : .5; v.pool.ice.value.set(n ? '#6fdcff' : '#0b9ec4').multiplyScalar(n ? 1.1 : .55); }
     v.theme && v.theme(n);
   };
-  const retheme = () => { tint(); for (const v of views) if (v.built) { skin(v); poke(v); } };
+  const retheme = () => { tint(); for (const v of views) if (v.built) { skin(v); poke(v); if (!v.on) v.drawn = false; } };
 
   // sahnadagi nuqtani ekran pikseliga o‘tkazish
   const _p = {};
@@ -1109,7 +1137,7 @@ window.Sahna = (() => {
   function orbit(v, yaw, pit, lo = .1, hi = 1.2) {
     v.yaw = v.toYaw = yaw; v.pit = v.toPit = pit; let p = null; const el = v.el;
     el.style.touchAction = 'pan-y'; el.classList.add('grab');
-    el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,input,a,label')) return; p = { x: e.clientX, y: e.clientY, a: v.toYaw, b: v.toPit }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,input,a,label') || (e.pointerType !== 'mouse' && el.closest('.card'))) return; p = { x: e.clientX, y: e.clientY, a: v.toYaw, b: v.toPit }; el.setPointerCapture(e.pointerId); });
     el.addEventListener('pointermove', e => { if (!p) return; v.held = true; v.toYaw = p.a - (e.clientX - p.x) * .008; if (e.pointerType === 'mouse') v.toPit = clamp(p.b + (e.clientY - p.y) * .005, lo, hi); poke(v); });
     for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => { p = null; });
     v.ease = dt => { const k = calm.matches ? 1 : 1 - Math.exp(-dt * 9), a = v.toYaw - v.yaw, b = v.toPit - v.pit; v.yaw += a * k; v.pit += b * k; return Math.abs(a) + Math.abs(b) > .0006; };
@@ -1319,8 +1347,10 @@ window.Sahna = (() => {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'leads'); svg.setAttribute('aria-hidden', 'true'); v.el.append(svg);
     for (const i of items) { i.p = document.createElementNS(NS, 'path'); i.c = document.createElementNS(NS, 'circle'); i.c.setAttribute('r', 3.2); svg.append(i.p, i.c); if (i.cls) { i.p.setAttribute('class', i.cls); i.c.setAttribute('class', i.cls); } for (const [e, f] of [['pointerenter', true], ['pointerleave', false], ['focus', true], ['blur', false]]) i.el.addEventListener(e, () => { i.p.classList.toggle('on', f); i.c.classList.toggle('on', f); }); }
     const self = {
-      measure() { const b = v.el.getBoundingClientRect(); for (const i of items) { const r = i.el.getBoundingClientRect(); i.x = (i.side < 0 ? r.right + gap : r.left - gap) - b.left; i.y = r.top + r.height / 2 - b.top; } },
-      draw() { for (const i of items) { const [x, y] = toPx(v, i.at()), e = Math.min(elbow, Math.abs(x - i.x) * .4) * -i.side; i.p.setAttribute('d', `M${i.x.toFixed(1)} ${i.y.toFixed(1)}h${e.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`); i.c.setAttribute('cx', x.toFixed(1)); i.c.setAttribute('cy', y.toFixed(1)); } }
+      measure() { const b = v.el.getBoundingClientRect(); for (const i of items) { const r = i.el.getBoundingClientRect(); i.x = (i.side < 0 ? r.right + gap : r.left - gap) - b.left; i.y = r.top + r.height / 2 - b.top; i.v = 0;
+        // burchakda turgan yorliqdan chiziq pastga yoki tepaga chiqadi: ikki chiziq kesishmaydi
+        if (v.corner) { i.v = i.y < b.height / 2 ? 1 : -1; i.x = r.left + r.width / 2 - b.left; i.y += i.v * (r.height / 2 + 5); } } },
+      draw() { for (const i of items) { const [x, y] = toPx(v, i.at()), e = Math.min(elbow, Math.abs(x - i.x) * .4) * -i.side; i.p.setAttribute('d', `M${i.x.toFixed(1)} ${i.y.toFixed(1)}${i.v ? 'v' + i.v * 12 : 'h' + e.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`); i.c.setAttribute('cx', x.toFixed(1)); i.c.setAttribute('cy', y.toFixed(1)); } }
     };
     return self;
   }
@@ -1373,8 +1403,8 @@ window.Sahna = (() => {
       lead = floats(v, items, [...el.parentNode.querySelectorAll('.knob,.note')]);
       if (calm.matches) { k = to = 1; auto = false; onAuto && onAuto(1); }
     });
-    orbit(v, -.46, .4, .12, .95);
-    v.fit = (w, h) => { v.slim = w < 640; const s = w < 1200 || el.closest('.slot') ? 0 : .1; s ? v.cam.setViewOffset(w, h, -s * w, 0, w, h) : v.cam.clearViewOffset(); lead.measure(); };
+    orbit(v, -.46, .4, .12, .95); v.fade = [.14, .42]; v.toe = .2;
+    v.fit = (w, h) => { v.slim = w < 640 || !labels[0].getClientRects().length; const s = el.closest('.card') && !v.slim ? .15 : 0; s ? v.cam.setViewOffset(w, h, -s * w, 0, w, h) : v.cam.clearViewOffset(); lead.measure(); };
     v.set = n => { to = n; auto = false; poke(v); };
     v.update = (dt, now) => {
       t += dt; if (auto && t > .7) { const u = clamp((t - .7) / 2, 0, 1); to = ease(u); onAuto && onAuto(to); if (u >= 1) auto = false; }
@@ -1452,18 +1482,20 @@ window.Sahna = (() => {
       beam = trail(new T.CatmullRomCurve3([V3(-5.4, 2.2, 0), V3(-5.2, 6.5, -.6), V3(2, 13, -4), V3(18, 19, -10), V3(34, 22, -14)]), '#ff7a2a', .09, 90); beam.userData.u.base.value = 0; v.scene.add(beam);
       hot = new T.Color('#ff5a10').multiplyScalar(3.4); col = new T.Color();
     });
+    v.fade = [.3];
     v.theme = n => { cold = new T.Color('#1c6f93').multiplyScalar(n ? .1 : .25); high = new T.Color('#5fdcff').multiplyScalar(n ? 2.1 : 1.6); };
     v.fit = (w, h) => {
-      const slim = w < 640, nx = slim ? 17 : 43, nz = slim ? 25 : 17, d = 1.12; P = [];
+      const a = w / h, slim = a < 1, nx = slim ? 17 : a < 1.35 ? 25 : a < 2 ? 33 : 43, nz = slim ? 25 : a < 2 ? 21 : 17, d = 1.12; P = [];
       for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = (i - (nx - 1) / 2) * d, z = (j - (nz - 1) / 2) * d; if (Math.abs(x) > 7.1 || Math.abs(z) > 4.5) P.push([x, z]); }
       pins.count = P.length; v.hw = nx * d / 2; v.hz = nz * d / 2;
-      aim(v, 0, slim ? .84 : .6, slim ? reach(v, v.hw + .4, 15) : reach(v, v.hw + 1.2, 8.6), 0, slim ? .6 : 1.4, slim ? .4 : .4);
+      aim(v, 0, slim ? .84 : a < 2 ? .68 : .6, slim ? reach(v, v.hw + .4, 15) : reach(v, v.hw + (a < 2 ? .4 : 1.2), 8.6), 0, slim ? .6 : 1.4, slim ? .4 : .4);
     };
     const pulse = s => s <= 0 ? 0 : Math.sin(Math.PI * s / 4.4) ** 2 * Math.exp(-s / 4.6);
     const level = (x, z, t) => { let l = 0; for (const b of bursts) { const r = Math.hypot(x - b.x, z - b.z); l += b.a * 1.62 / (1 + r * .068) * pulse((t - b.t) * C - r); } return l; };
     v.shout = (x, z, a = 1) => { bursts.push({ x, z, a, t: clock }); if (bursts.length > 5) bursts.shift(); wait = 4.2; if (calm.matches) { bursts.splice(0, bursts.length - 1); clock += .9; const r = Math.round(420 + 3675 * clamp(a * 1.05 / (1 + Math.hypot(x - 3.1, z - .7) * .068), 0, 1)); o.onLevel && o.onLevel(r); if (r > limit) o.onAlert && o.onAlert(r, limit); } poke(v); };
     v.limit = n => { limit = n; poke(v); };
-    el.addEventListener('pointerdown', e => { if (!v.built || calm.matches || e.target.closest('button,input,label,a')) return; const b = el.getBoundingClientRect(), p = toFloor(v, e.clientX - b.left, e.clientY - b.top); if (Math.abs(p.x) < v.hw + 1 && Math.abs(p.z) < v.hz + 1) v.shout(p.x, p.z, 1); });
+    const hit = e => { if (!v.built || calm.matches || e.target.closest('button,input,label,a')) return; const b = el.getBoundingClientRect(), p = toFloor(v, e.clientX - b.left, e.clientY - b.top); if (Math.abs(p.x) < v.hw + 1 && Math.abs(p.z) < v.hz + 1) v.shout(p.x, p.z, 1); };
+    el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') hit(e); }); el.addEventListener('click', e => { if (e.pointerType !== 'mouse') hit(e); });
     v.near = () => v.shout((Math.random() < .5 ? -1 : 1) * (8 + Math.random() * 2), (Math.random() - .5) * 8, 1);
     const ob = {};
     v.update = (dt, now) => {
@@ -1730,7 +1762,7 @@ window.Sahna = (() => {
       spawn(-15); spawn(CAM - .2);
     });
     const spawn = x => { const i = items[next++ % 6]; Object.assign(i, { x, y: BELT, z: 0, vy: 0, st: 'belt', t: 0, seen: false }); i.o.visible = true; i.o.scale.setScalar(1); };
-    v.fit = w => { v.slim = w < 480; v.d = reach(v, 21.5, 11); };
+    v.fade = [.2]; v.fit = (w, h) => { v.slim = w < 480; v.d = reach(v, w < h * 1.15 ? 17 : 21.5, 11); };
     v.update = (dt, now) => {
       let s = 0, scan = 0, minX = 99; const hold = items.find(i => i.st === 'scan');
       for (const i of items) {
@@ -1765,13 +1797,13 @@ window.Sahna = (() => {
       const c = make(k => { k.slab(holed(rrect(10, 16, 1.5, true), [0, 2.1, 7.4, 7.2, .3]), .55, W, 0, 0, 0, null, .12); k.slab(holed(rrect(7.9, 7.7, .4), [0, 0, 7.3, 7.1, .3]), .1, W, 0, .55, -2.1, null, .02); k.turn([[1.0, .5], [1.0, .75], [.85, .8], [.8, .6]], W, -2.4, 0, 5.2, 'y', 40, .03); k.cyl(.75, .5, W, -2.4, .5, 5.2, 'y', 36, .06); for (const x of [.8, 2.2, 3.6]) k.slab(rrect(.95, .95, .25), .3, W, x, .5, 5.2, null, .05); for (const x of [-4.1, 4.1]) for (const z of [-7, 7]) screw(k, x, .55, z, .26, W); });
       for (const o of [a, pcbG, m, c]) ghost(o);
       // dasturiy qatlam: ma’lumot to‘ri
-      soft = new T.Mesh(new T.PlaneGeometry(7.2, 7), rays('vec2 g=q*vec2(12.,12.),e=abs(fract(g-.5)-.5)/fwidth(g);float ln=1.-min(min(e.x,e.y),1.),r=fract(sin(dot(floor(g),vec2(12.9,78.2)))*43758.5),b=step(.62,r)*(.5+.5*sin(t*(1.+r*3.)+r*40.)),w=smoothstep(.0,.05,fract(q.y-t*.18))*exp(-fract(q.y-t*.18)*7.);f=ln*.5+b*.5+w*.7+.03;', { c: '#ff7a1a', k: 1.5 })); soft.rotation.x = -Q; soft.position.z = -2.1; const sg = group(soft);
+      soft = new T.Mesh(new T.PlaneGeometry(7.2, 7), rays('vec2 g=q*vec2(12.,12.),e=abs(fract(g-.5)-.5)/fwidth(g);float ln=1.-min(min(e.x,e.y),1.),r=fract(sin(dot(floor(g),vec2(12.9,78.2)))*43758.5),b=step(.62,r)*(.5+.5*sin(t*(1.+r*3.)+r*40.)),w=smoothstep(.0,.05,fract(q.y-t*.18))*exp(-fract(q.y-t*.18)*7.);f=ln*.5+b*.5+w*.7+.03;', { c: '#ff7a1a', k: 1.5 })); soft.rotation.x = -Q; soft.position.z = -2.1; const sg = group(soft); v.noMirror = [soft];
       L = [[a, .2, .2], [pcbG, 1.0, 4.6], [m, 1.7, 8.4], [sg, 3.0, 12.2], [c, 2.5, 15.2]]; for (const q of L) all.add(q[0]);
       const P = { korpus: [a, -4.9, 1, 4], plata: [pcbG, 4.2, .2, 5], modul: [m, -4, .6, -.9], dastur: [sg, 3.6, 0, .6] }, q = V3(0, 0, 0);
       lead = leaders(v, labels.map(l => { const p = P[l.dataset.part]; return { el: l, side: l.dataset.side === 'l' ? -1 : 1, at: () => p[0].localToWorld(q.set(p[1], p[2], p[3])) }; }), 8, 16);
     });
     orbit(v, -.6, .42, .1, 1.1);
-    v.fit = w => { v.slim = w < 480; lead.measure(); };
+    v.fit = w => { v.slim = w < 480; v.corner = innerWidth < 640; lead.measure(); };
     v.set = n => { to = n; held = true; poke(v); };
     v.update = (dt, now) => {
       t += dt; if (!held && !calm.matches) to = ease(clamp(.5 + Math.sin(t * .7 + 1.2) * .85, 0, 1)); k = calm.matches ? to : lerp(k, to, 1 - Math.exp(-dt * 8)); v.ease(dt);
@@ -1788,19 +1820,23 @@ window.Sahna = (() => {
       v.cam.fov = 20; lights(v, 24, 2.7, [-.5, 1.1, .65]); floor(v, { rx: 34, rz: 18, grid: 3, gridK: .7 }); v.mirror = 7; v.ao = 1;
       const g = boxG(.92, .5, .92, .13), G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(g.p, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(g.n, 3)); G.setIndex(g.i);
       const m = new T.MeshStandardMaterial({ color: '#1a1f24', roughness: .46 }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO,vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vU=normal;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vO,vU;').replace('#include <color_fragment>', '').replace('#include <emissivemap_fragment>', 'float gl=max(vU.y,.1)*(.22+.78*exp(-dot(vO.xz,vO.xz)*7.));totalEmissiveRadiance+=vColor*gl;'); };
-      SET.forEach(([nx, nz, x, c], i) => {
-        const w = nx * P + .9, d = nz * P + .9; v.scene.add(make(k => { k.slab(rrect(w, d, .8, true), H, F.ano, x, 0, 0, null, .14); k.slab(holed(rrect(w - .34, d - .34, .66, true)), .05, F.ti, x, H, 0, null, .015); k.slab(rrect(w - .5, d - .5, .6, true), .04, F.blk, x, H + .03, 0, null, .01); k.box(w - 1.6, .1, .04, { mat: ['gl', 'wht', 'org'][i] }, x, .75, d / 2 + .005, .01); for (const a of [-1, 1]) screw(k, x + a * (w / 2 - .5), .8, d / 2, .16, F.steel, [Q, 0, 0]); usb(k, x - w / 4, .55, -d / 2 - .1, .9, .36, .6, [0, Math.PI, 0]); }));
-        const I = new T.InstancedMesh(G, m, nx * nz); I.castShadow = I.receiveShadow = true; I.setColorAt(0, new T.Color()); v.scene.add(I); const list = []; for (let j = 0; j < nz; j++) for (let q = 0; q < nx; q++) list.push([x + (q - (nx - 1) / 2) * P, (j - (nz - 1) / 2) * P, 0]); pads.push({ I, list, c: new T.Color(c) });
+      SET.forEach(([nx, nz, , c], i) => {
+        const x = 0, w = nx * P + .9, d = nz * P + .9, o = group(); v.scene.add(o); o.add(make(k => { k.slab(rrect(w, d, .8, true), H, F.ano, x, 0, 0, null, .14); k.slab(holed(rrect(w - .34, d - .34, .66, true)), .05, F.ti, x, H, 0, null, .015); k.slab(rrect(w - .5, d - .5, .6, true), .04, F.blk, x, H + .03, 0, null, .01); k.box(w - 1.6, .1, .04, { mat: ['gl', 'wht', 'org'][i] }, x, .75, d / 2 + .005, .01); for (const a of [-1, 1]) screw(k, x + a * (w / 2 - .5), .8, d / 2, .16, F.steel, [Q, 0, 0]); usb(k, x - w / 4, .55, -d / 2 - .1, .9, .36, .6, [0, Math.PI, 0]); }));
+        const I = new T.InstancedMesh(G, m, nx * nz); I.castShadow = I.receiveShadow = true; I.setColorAt(0, new T.Color()); o.add(I); const list = []; for (let j = 0; j < nz; j++) for (let q = 0; q < nx; q++) list.push([x + (q - (nx - 1) / 2) * P, (j - (nz - 1) / 2) * P, 0]); pads.push({ I, list, o: o.position, c: new T.Color(c) });
       });
     });
     v.fit = (w, h) => {
-      v.slim = w < 480; const wide = v.w / v.h > 2; aim(v, -.3, .68, reach(v, v.slim ? 18.4 : 19.4, v.slim ? 13 : 10.9), 0, wide ? .5 : 1.2, wide ? 1.6 : .4);
+      v.slim = w < 480; v.tall = w < h * 1.3; const wide = w / h > 2; pads.forEach((s, i) => v.tall ? s.o.set(i % 2 ? 4.9 : -4.9, 0, (1 - i) * 10.6) : s.o.set(SET[i][2], 0, 0));
+      if (v.tall) aim(v, -.16, .74, reach(v, 11.2, 14), 0, .2, .7); else aim(v, -.3, .68, reach(v, v.slim ? 18.4 : 19.4, v.slim ? 13 : 10.9), 0, wide ? .5 : 1.2, wide ? 1.6 : .4);
       lay();
     };
     // yorliqlar bir-birini yopmaydi: joy bo‘lsa chapga, bo‘lmasa pastga suriladi
     const lay = () => {
       if (!v.ready || !v.w) return;
-      const W0 = Math.min(v.w, el.clientWidth), L = tags.map((g, i) => { const [, nz, x] = SET[i], [a, b] = toPx(v, V3(x, 0, nz * P / 2 + .9)), hw = g.offsetWidth / 2; return { g, hw, x: clamp(a, hw + 6, Math.max(hw + 6, W0 - hw - 6)), y: b + 6 }; });
+      const W0 = Math.min(v.w, el.clientWidth);
+      // zinapoyada har bir yorliq o‘z platasining bo‘sh tomonida turadi
+      if (v.tall) { tags.forEach((g, i) => { const s = i % 2 ? -1 : 1, o = pads[i].o, [a, b] = toPx(v, V3(o.x + s * (SET[i][0] * P / 2 + 1), 1, o.z)), w = g.offsetWidth; g.style.transform = `translate(${clamp(s > 0 ? a : a - w, 6, W0 - w - 6).toFixed(1)}px,${b.toFixed(1)}px) translate(0,-50%)`; }); return; }
+      const L = tags.map((g, i) => { const [, nz, x] = SET[i], [a, b] = toPx(v, V3(x, 0, nz * P / 2 + .9)), hw = g.offsetWidth / 2; return { g, hw, x: clamp(a, hw + 6, Math.max(hw + 6, W0 - hw - 6)), y: b + 6 }; });
       for (let i = L.length - 2; i >= 0; i--) { const a = L[i], b = L[i + 1], d = a.x + a.hw + 6 - b.x + b.hw; if (d <= 0) continue; if (a.x - a.hw - d >= 6) a.x -= d; else a.y = Math.max(a.y, b.y + b.g.offsetHeight + 5); }
       for (const l of L) l.g.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) translate(-50%,0)`;
     };
@@ -1809,7 +1845,7 @@ window.Sahna = (() => {
     const o = {};
     v.update = dt => {
       t += dt; const q = (o.q ||= new T.Object3D()), C = (o.c ||= new T.Color()), lit = dark() ? 2.3 : 1.05; let k = 0, f = null; if (ptr) f = toFloor(v, ptr[0], ptr[1], H + .4);
-      for (const s of pads) { s.list.forEach((d, i) => { const u = calm.matches ? 1 : clamp((t - .3 - k * .009) / .3, 0, 1), r = f ? Math.max(0, 1 - Math.hypot(d[0] - f.x, d[1] - f.z) / 2.6) : 0, wv = calm.matches ? 0 : Math.max(0, Math.sin(d[0] * .28 - d[1] * .2 - t * 1.5)) ** 6 * .45; d[2] = lerp(d[2], r, 1 - Math.exp(-dt * 12)); k++; q.position.set(d[0], H + .24 - d[2] * .2, d[1]); q.updateMatrix(); s.I.setMatrixAt(i, q.matrix); s.I.setColorAt(i, C.copy(s.c).multiplyScalar(lit * u * (.5 + wv + d[2] * 1.9))); }); s.I.instanceMatrix.needsUpdate = s.I.instanceColor.needsUpdate = true; }
+      for (const s of pads) { s.list.forEach((d, i) => { const u = calm.matches ? 1 : clamp((t - .3 - k * .009) / .3, 0, 1), r = f ? Math.max(0, 1 - Math.hypot(s.o.x + d[0] - f.x, s.o.z + d[1] - f.z) / 2.6) : 0, wv = calm.matches ? 0 : Math.max(0, Math.sin((s.o.x + d[0]) * .28 - (s.o.z + d[1]) * .2 - t * 1.5)) ** 6 * .45; d[2] = lerp(d[2], r, 1 - Math.exp(-dt * 12)); k++; q.position.set(d[0], H + .24 - d[2] * .2, d[1]); q.updateMatrix(); s.I.setMatrixAt(i, q.matrix); s.I.setColorAt(i, C.copy(s.c).multiplyScalar(lit * u * (.5 + wv + d[2] * 1.9))); }); s.I.instanceMatrix.needsUpdate = s.I.instanceColor.needsUpdate = true; }
       return !calm.matches || !!ptr;
     };
     return v;
@@ -1853,7 +1889,7 @@ window.Sahna = (() => {
       const o = new T.Object3D(); for (let i = 0; i <= N; i++) { const h = i / N, tw = (h < .5 ? h : 1 - h) * .95; o.position.set(0, BED + .0 + i * LH, 0); o.rotation.y = tw; const sc = i % 2 ? 1 : .994; o.scale.set(sc, 1, sc); o.updateMatrix(); part.setMatrixAt(i, o.matrix); }
       thread = new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ color: '#ff6a14', roughness: .4 })); thread.frustumCulled = false; S.add(thread);
     });
-    v.fit = w => { v.slim = w < 480; };
+    v.fit = w => { v.slim = w < 480; v.whole = !el.closest('.card') || innerWidth < 1024; };
     orbit(v, -.5, .3, .1, 1);
     v.set = x => { auto = false; n = x; poke(v); };
     v.update = (dt, now) => {
@@ -1863,7 +1899,7 @@ window.Sahna = (() => {
       // stol oldinga-orqaga yuradi, kallak chapga-o‘ngga: haqiqiy Ender kinematikasi
       bed.position.z = part.position.z = done ? 0 : -z; spool.rotation.y = -n * .12;
       if (!v.n3 || v.n3 !== c || Math.abs((v.hx ?? 99) - head.position.x) > .25) { v.n3 = c; v.hx = head.position.x; const h = V3(head.position.x, gan.position.y + 6.8, .2); thread.geometry.dispose(); thread.geometry = new T.TubeGeometry(new T.CatmullRomCurve3([V3(-5.7, 34.4, -2.9), V3(-6.4, 30, -1.6), V3(lerp(-5.5, h.x, .5), lerp(29, h.y, .55), .4), V3(h.x, h.y + 1.6, .2), h]), 40, .09, 7); }
-      if (c !== v.c) { v.c = c; onLayer && onLayer(c, N); } v.ease(dt); aim(v, v.yaw + (calm.matches || v.held ? 0 : Math.sin(now * .3) * .18), v.pit, reach(v, v.slim ? 17.5 : 16, 15.2), 0, 9.2, 0); return true;
+      if (c !== v.c) { v.c = c; onLayer && onLayer(c, N); } v.ease(dt); aim(v, v.yaw + (calm.matches || v.held ? 0 : Math.sin(now * .3) * .18), v.pit, v.whole ? reach(v, 17.5, 23.6) : reach(v, 16, 15.2), 0, v.whole ? 17.6 : 9.2, 0); return true;
     };
     return v;
   }
@@ -2171,7 +2207,7 @@ window.Sahna = (() => {
       for (const tall of [false, true]) { const h = tall ? 36 : 18.6, w = tall ? 13 : 28, s = make(k => { k.slab(rrect(w + 3, 8.4, 1, true), .8, F.ano, 0, 0, -1.6, null, .08); k.slab(rrect(w + 2.2, 7.6, .8, true), .03, EDGE, 0, .79, -1.6, null, .01); for (const x of [-w / 2 + .6, w / 2 - .6]) { k.box(1.4, h, 1.4, F.alu, x, h / 2 + .6, -1.5, .08); for (const q of [-.35, .35]) k.box(.16, h, .04, dk, x + q, h / 2 + .6, -.79, 0); k.prof([[-4.6, .8], [-1.9, .8], [-1.9, 7.5], [-2.3, 7.5]], .5, F.ano, x, 0, 0, null, .04); } for (const x of [-w / 2 - .6, w / 2 + .6]) for (const z of [-4.9, 1.7]) screw(k, x, .82, z, .24, F.steel); }); s.visible = false; v.scene.add(s); stands.push(s); }
     });
     orbit(v, -.2, .1, -.02, .5);
-    v.fit = (w, h) => { v.slim = w < 560; stands.forEach((s, i) => { s.visible = !!i === v.slim; }); v.slim ? (ctrl.position.set(0, 28.2, 0), rig.position.set(0, 10.6, 0)) : (ctrl.position.set(-8.35, 10.3, 0), rig.position.set(8.35, 10.3, 0)); aimSun(v, v.slim ? 27 : 22, 0, 0); v.sun.target.position.y = v.slim ? 18 : 8; v.sun.position.y += v.slim ? 18 : 8; };
+    v.fit = (w, h) => { v.slim = w < 560 && h > w * 1.25; stands.forEach((s, i) => { s.visible = !!i === v.slim; }); v.slim ? (ctrl.position.set(0, 28.2, 0), rig.position.set(0, 10.6, 0)) : (ctrl.position.set(-8.35, 10.3, 0), rig.position.set(8.35, 10.3, 0)); aimSun(v, v.slim ? 27 : 22, 0, 0); v.sun.target.position.y = v.slim ? 18 : 8; v.sun.position.y += v.slim ? 18 : 8; };
 
     // matritsaga soat va darsning o‘tgan qismi yoziladi
     function show(s, part, blink) {

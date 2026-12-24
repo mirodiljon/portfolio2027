@@ -6,7 +6,7 @@
 
 # O‘rnatilgan paketlar, sinov natijalari va arxivlar
 node_modules/
-tests/natija/
+tests/out/
 *.zip
 
 # Tizim fayllari

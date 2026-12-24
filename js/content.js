@@ -39,7 +39,7 @@ const MATN = {
   // Loyihalar
   p_h2: ['Проекты', 'Projects'],
   p_lead: ['У каждого указан реальный статус: концепт, разработка или практика.', 'Each one shows its real stage: concept, in development or hands-on practice.'],
-  p_page: ['Страница проекта', 'Project page'],
+  p_page: ['О проекте', 'Project page'],
   st_together: ['В разработке', 'In development'], st_sumo: ['Инженерный концепт, в разработке', 'Engineering concept, in development'], st_noise: ['Концепт прототипа', 'Prototype concept'],
   st_waste: ['Концепт проекта', 'Project concept'], st_sentinel: ['Концепт в разработке', 'Concept in development'], st_printing: ['Практическое направление', 'Hands-on practice'], st_education: ['Программы в разработке', 'Curriculum in development'],
   to_d: ['Личное мобильное приложение для двух близких людей. Его цель: создать для двух пользователей безопасную, удобную и приватную цифровую среду.', 'A private mobile app for two people who are close. Its aim is to give two users a safe, convenient and private digital space.'],
@@ -132,6 +132,7 @@ const SOZ = {
   nusxa: ['Nusxa olindi. Uni Telegramga joylab yuborishingiz mumkin.', 'Скопировано. Вставьте текст в Telegram и отправьте.', 'Copied. Paste it into Telegram and send.'],
   nusxa_yoq: ['Nusxa olinmadi. Matnni belgilab, o‘zingiz nusxalang.', 'Не удалось скопировать. Выделите текст и скопируйте вручную.', 'Could not copy. Select the text and copy it yourself.'],
   ochildi: ['Telegram ochilmasa, “Nusxa olish”ni bosing va matnni @mirodiljon_qosimov ga yuboring.', 'Если Telegram не открылся, нажмите «Скопировать» и отправьте текст на @mirodiljon_qosimov.', 'If Telegram did not open, press “Copy message” and send the text to @mirodiljon_qosimov.'],
+  oldingi: ['Oldingi loyiha', 'Предыдущий проект', 'Previous project'], soha: ['Yo‘nalish', 'Направление', 'Field'], tex: ['Texnologiyalar', 'Технологии', 'Built with'],
   ortga: ['Barcha loyihalar', 'Все проекты', 'All projects'], keyingi: ['Keyingi loyiha', 'Следующий проект', 'Next project'], kod: ['Kodni GitHub’da ko‘rish', 'Код на GitHub', 'View the code on GitHub'],
   maqsad: ['Maqsad', 'Цель', 'Goal'], tuzilma: ['Tuzilma', 'Структура', 'Structure'], qismlar: ['Rejalashtirilgan komponentlar', 'Планируемые компоненты', 'Planned components'],
   isi: [['Ishlamayapti', 'O‘rta', 'Faol'], ['Не работает', 'Средне', 'Работает'], ['Not working', 'Medium', 'Active']],
@@ -142,6 +143,7 @@ const SOZ = {
   chap: ['Chap', 'Слева', 'Left'], old: ['Old', 'Спереди', 'Front'], ong: ['O‘ng', 'Справа', 'Right'], sm: ['sm', 'см', 'cm'], yoq: ['yo‘q', 'нет', 'none']
 };
 
+// qisqa: karusel ustidagi qatorda turadigan nomi (yozilmasa, to‘liq nomi olinadi)
 const LOYIHA = {
   together: {
     stage: 'together', nom: ['Together'], holat: 'st_together', led: 'dev', soha: ['Mobil dasturlash', 'Мобильная разработка', 'Mobile development'], tex: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL'], d: 'to_d', git: 'https://github.com/mirodiljon/togetherapp',
@@ -167,7 +169,7 @@ const LOYIHA = {
     ]
   },
   heat: {
-    stage: 'heat', nom: 'he_h', holat: 'st_heat', led: 'work', soha: ['IoT va real vaqt monitoringi', 'IoT и мониторинг в реальном времени', 'IoT and real-time monitoring'], tex: ['ESP32'], d: 'he_d', sayt: 'https://issiqlik.yaxshihayot.uz',
+    stage: 'heat', nom: 'he_h', qisqa: ['Issiqlik monitoringi', 'Мониторинг отопления', 'Heating monitoring'], holat: 'st_heat', led: 'work', soha: ['IoT va real vaqt monitoringi', 'IoT и мониторинг в реальном времени', 'IoT and real-time monitoring'], tex: ['ESP32'], d: 'he_d', sayt: 'https://issiqlik.yaxshihayot.uz',
     maqsad: ['Viloyatdagi qozonxonalar holatini bitta ekranda ko‘rsatish.', 'Показывать состояние котельных области на одном экране.', 'To show the state of the region’s boiler houses on one screen.'],
     bloklar: [
       { h: ['Tizim sxemasi', 'Схема системы', 'System diagram'], wide: true, flow: [
@@ -191,7 +193,7 @@ const LOYIHA = {
     ]
   },
   bell: {
-    stage: 'bell', nom: 'be_h', holat: 'st_bell', led: 'dev', soha: ['Elektronika va avtomatlashtirish', 'Электроника и автоматизация', 'Electronics and automation'], tex: ['ESP32'], d: 'be_d',
+    stage: 'bell', nom: 'be_h', qisqa: ['Avtoqo‘ng‘iroq', 'Школьный звонок', 'School bell'], holat: 'st_bell', led: 'dev', soha: ['Elektronika va avtomatlashtirish', 'Электроника и автоматизация', 'Electronics and automation'], tex: ['ESP32'], d: 'be_d',
     maqsad: ['Dars va tanaffuslarni jadval bo‘yicha, odam aralashuvisiz e’lon qilish.', 'Объявлять уроки и перемены по расписанию, без участия человека.', 'To announce lessons and breaks on schedule, without anyone having to press a button.'],
     bloklar: [
       { h: ['Qo‘ng‘iroq qanday chalinadi', 'Как срабатывает звонок', 'How the bell rings'], wide: true, flow: [
@@ -209,7 +211,7 @@ const LOYIHA = {
     ]
   },
   sumo: {
-    stage: 'sumo', nom: 'su_h', holat: 'st_sumo', led: 'dev', soha: ['Robototexnika va embedded tizimlar', 'Робототехника и встраиваемые системы', 'Robotics and embedded systems'], tex: ['Arduino Nano', 'L298N', 'HC-SR04', 'DC motor'], d: 'su_d',
+    stage: 'sumo', nom: 'su_h', qisqa: ['Sumo robot', 'Сумо-робот', 'Sumo robot'], holat: 'st_sumo', led: 'dev', soha: ['Robototexnika va embedded tizimlar', 'Робототехника и встраиваемые системы', 'Robotics and embedded systems'], tex: ['Arduino Nano', 'L298N', 'HC-SR04', 'DC motor'], d: 'su_d',
     maqsad: ['Sensorlar, motor boshqaruvi va avtonom robot harakatini yagona tizimga birlashtirish.', 'Объединить датчики, управление моторами и автономное движение робота в одну систему.', 'To bring sensors, motor control and autonomous movement together in one system.'],
     bloklar: [
       { h: ['Signal qanday o‘tadi', 'Как проходит сигнал', 'How the signal flows'], wide: true, flow: [
@@ -218,7 +220,7 @@ const LOYIHA = {
     ]
   },
   noise: {
-    stage: 'noise', nom: 'no_h', holat: 'st_noise', led: 'idea', soha: ['IoT va aqlli monitoring', 'IoT и умный мониторинг', 'IoT and smart monitoring'], tex: ['ESP32', 'MAX4466', 'Telegram Bot'], d: 'no_d',
+    stage: 'noise', nom: 'no_h', qisqa: ['Shovqin monitoringi', 'Мониторинг шума', 'Noise monitor'], holat: 'st_noise', led: 'idea', soha: ['IoT va aqlli monitoring', 'IoT и умный мониторинг', 'IoT and smart monitoring'], tex: ['ESP32', 'MAX4466', 'Telegram Bot'], d: 'no_d',
     maqsad: ['Real vaqt rejimida shovqin monitoringini amalga oshirish.', 'Отслеживать уровень шума в реальном времени.', 'To monitor noise in real time.'],
     bloklar: [
       { h: ['Tizim sxemasi', 'Схема системы', 'System diagram'], wide: true, flow: [
@@ -234,7 +236,7 @@ const LOYIHA = {
     ]
   },
   waste: {
-    stage: 'waste', nom: 'wa_h', holat: 'st_waste', led: 'idea', soha: ['Sun’iy intellekt va kompyuter ko‘rishi', 'Искусственный интеллект и компьютерное зрение', 'Artificial intelligence and computer vision'], tex: ['ESP32-CAM', 'Computer Vision', 'AI'], d: 'wa_d',
+    stage: 'waste', nom: 'wa_h', qisqa: ['Chiqindi saralash', 'Сортировка отходов', 'Waste sorting'], holat: 'st_waste', led: 'idea', soha: ['Sun’iy intellekt va kompyuter ko‘rishi', 'Искусственный интеллект и компьютерное зрение', 'Artificial intelligence and computer vision'], tex: ['ESP32-CAM', 'Computer Vision', 'AI'], d: 'wa_d',
     maqsad: ['Sun’iy intellekt va kompyuter ko‘rishi yordamida chiqindilarni saralash jarayonini avtomatlashtirish.', 'Автоматизировать сортировку отходов с помощью искусственного интеллекта и компьютерного зрения.', 'To automate waste sorting with artificial intelligence and computer vision.'],
     bloklar: [
       { h: ['To‘rt yo‘nalish', 'Четыре направления', 'Four parts of the idea'], wide: true, flow: [
@@ -252,7 +254,7 @@ const LOYIHA = {
     ]
   },
   education: {
-    stage: 'education', nom: 'ed_h', holat: 'st_education', led: 'dev', soha: ['Ta’lim va muhandislik', 'Образование и инженерия', 'Education and engineering'], tex: ['LEGO WeDo', 'Arduino', 'Znatok'], d: 'ed_d',
+    stage: 'education', nom: 'ed_h', qisqa: ['O‘quv dasturlari', 'Учебные программы', 'Curricula'], holat: 'st_education', led: 'dev', soha: ['Ta’lim va muhandislik', 'Образование и инженерия', 'Education and engineering'], tex: ['LEGO WeDo', 'Arduino', 'Znatok'], d: 'ed_d',
     maqsad: ['O‘quvchilarda algoritmik fikrlash, muammoni hal qilish va mustaqil qurilma yaratish ko‘nikmalarini rivojlantirish.', 'Развивать у учеников алгоритмическое мышление, умение решать задачи и самостоятельно создавать устройства.', 'To develop students’ algorithmic thinking, problem solving and ability to build devices on their own.'],
     bloklar: [
       { h: ['1-sinf rejasi', 'План для 1 класса', 'Plan for grade 1'], wide: true, months: [[['4 oy', '4 месяца', '4 months'], ['Paper Engineering: qog‘oz muhandisligi', 'Paper Engineering: инженерия из бумаги', 'Paper engineering']], [['5 oy', '5 месяцев', '5 months'], ['LEGO WeDo'] ]] },
@@ -267,7 +269,7 @@ const LOYIHA = {
     ]
   },
   printing: {
-    stage: 'printing', nom: 'pr_h', holat: 'st_printing', led: 'work', soha: ['Mexanika muhandisligi va prototiplash', 'Инженерная механика и прототипирование', 'Mechanical engineering and prototyping'], tex: ['Creality Ender 3 V3 SE', 'FDM'], d: 'pr_d',
+    stage: 'printing', nom: 'pr_h', qisqa: ['3D chop etish', '3D-печать', '3D printing'], holat: 'st_printing', led: 'work', soha: ['Mexanika muhandisligi va prototiplash', 'Инженерная механика и прототипирование', 'Mechanical engineering and prototyping'], tex: ['Creality Ender 3 V3 SE', 'FDM'], d: 'pr_d',
     maqsad: ['Raqamli modelni real fizik obyektga aylantirish va prototiplash jarayonini o‘rganish.', 'Превращать цифровую модель в реальный предмет и изучать процесс прототипирования.', 'To turn a digital model into a real object and learn the prototyping process.'],
     bloklar: [
       { h: ['Modeldan detalgacha', 'От модели до детали', 'From model to part'], wide: true, flow: [

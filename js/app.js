@@ -22,7 +22,7 @@
     $$('[data-aria]').forEach(e => e.setAttribute('aria-label', s(e.dataset.aria))); $$('[data-alt]').forEach(e => { e.alt = s(e.dataset.alt); });
     $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === til));
     $('#heroGl').setAttribute('aria-label', s('robot')); $('#burger').setAttribute('aria-label', s('menyu'));
-    $('#brCap').textContent = L(SOZ.koprik[brStep]); caption(); nightLabel(); ros(); if (school) school.label();
+    $('#brCap').textContent = L(SOZ.koprik[brStep]); caption(); nightLabel(); ros(); reel.label(); if (school) school.label();
     $('meta[name=description]').content = s('tavsif');
     title();
   }
@@ -38,7 +38,7 @@
   // sayt tungi ko‘rinishda ochiladi, yorug‘ rejim faqat tugma bosilganda yoqiladi va eslab qolinadi
   const night = () => root.dataset.mode !== 'light';
   const nightLabel = () => { $('#theme').setAttribute('aria-label', s(night() ? 'kun' : 'tun')); $('meta[name=theme-color]').content = night() ? '#07090c' : '#e9edf0'; };
-  $('#theme').addEventListener('click', () => { if (night()) root.dataset.mode = 'light'; else delete root.dataset.mode; keep.set('rejim', night() ? 'dark' : 'light'); nightLabel(); if (V.ready) Sahna.retheme(); });
+  $('#theme').addEventListener('click', () => { if (night()) root.dataset.mode = 'light'; else delete root.dataset.mode; keep.set('rejim', night() ? 'dark' : 'light'); nightLabel(); if (V.ready) { Sahna.retheme(); reel.arrange(); } });
 
   /* ---------- Menyu va yuqori panel ---------- */
   const burger = $('#burger'), menu = open => { root.classList.toggle('menu', open); burger.setAttribute('aria-expanded', open); };
@@ -99,6 +99,7 @@
     const body = put(el('div', 'p-body'), put(el('section', 'aim'), el('p', '', L(P.maqsad))), ...P.bloklar.map(block));
     const nav = put(el('nav', 'next'), el('span', '', s('keyingi')), link('#' + nxt, name(nxt)));
     box.replaceChildren(head, slot, body, nav);
+    if (V.stages) V.stages[P.stage].stage(null);
     if (P.stage === 'sumo' && V.ready) { V.arena ||= Sahna.arena(arenaBox, r => { if (arenaRead) $$('li', arenaRead).forEach((li, i) => { li.classList.toggle('on', r[i] !== null); $('b', li).textContent = r[i] === null ? s('yoq') : r[i] + ' ' + s('sm'); }); }); }
     if (V.ready) requestAnimationFrame(() => Sahna.refresh());
   }
@@ -107,15 +108,111 @@
   function route() {
     const h = location.hash.slice(1), was = page;
     if (IDS.includes(h)) {
-      if (was) back(); page = h; $('#main').hidden = true; $('#page').hidden = false; draw(h); root.style.scrollBehavior = 'auto'; scrollTo(0, 0); root.style.scrollBehavior = '';
+      if (was) back(); page = h; $('#main').hidden = true; $('#page').hidden = false; draw(h); reel.arrange(); root.style.scrollBehavior = 'auto'; scrollTo(0, 0); root.style.scrollBehavior = '';
     } else if (was) {
+      // loyiha sahifasidan qaytganda karusel o‘sha loyihada turadi
       back(); page = null; $('#page').hidden = true; $('#page').replaceChildren(); $('#main').hidden = false;
-      const to = document.getElementById(h === 'projects' || !h ? 'p-' + was : h); root.style.scrollBehavior = 'auto'; if (to) to.scrollIntoView(); root.style.scrollBehavior = '';
+      const to = document.getElementById(h || 'projects'); root.style.scrollBehavior = 'auto'; if (to) to.scrollIntoView(); root.style.scrollBehavior = ''; reel.show(was);
       if (V.ready) requestAnimationFrame(() => Sahna.refresh());
     }
     bar(); title();
   }
   addEventListener('hashchange', route);
+
+  /* ---------- Loyihalar karuseli ---------- */
+  // Surish brauzerning o‘zida bajariladi (scroll-snap), shuning uchun telefonda ham silliq. Bu yerda: nomlar qatori,
+  // strelkalar, yon plastinalarning burilishi va 3D sahnalar navbati
+  const reel = (() => {
+    const deck = $('#deck'), box = $('#reel'), rail = $('#rail'), prev = $('#prev'), next = $('#next'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const slides = [...box.children], ids = slides.map(li => li.id.slice(2)), end = ids.length - 1, limit = (v, a, b) => Math.max(a, Math.min(b, v)), flat = () => root.classList.contains('no3d');
+    let snap = [], pins = [], at = 0, to = null, moving = false, seen = false, near = false, timer = 0, busy = false, used = false, views = null, width = 0, rolled = -1e4;
+    const cards = slides.map(li => $('.card', li)), tabs = ids.map((id, i) => { const b = el('button', LOYIHA[id].led); b.type = 'button'; b.addEventListener('click', () => go(i)); rail.append(put(el('li'), b)); return b; });
+    const facts = slides.map(li => { const d = el('dl', 'facts'); $('.links', li).before(d); return d; });
+
+    function label() {
+      ids.forEach((id, i) => {
+        const P = LOYIHA[id]; tabs[i].textContent = P.qisqa ? L(P.qisqa) : name(id); cards[i].setAttribute('aria-label', `${name(id)}, ${i + 1}/${end + 1}`); $('h3', cards[i]).classList.toggle('long', name(id).length > 36);
+        // telefonda tavsifning faqat birinchi gapi ko‘rinadi, to‘lig‘i loyiha sahifasida
+        const d = $(`[data-t="${P.d}"]`, cards[i]), x = t(P.d), k = x.search(/[.!?] /) + 1; d.replaceChildren(x.slice(0, k || x.length), k ? el('span', 'rest', x.slice(k)) : '');
+        facts[i].replaceChildren(...[[s('soha'), L(P.soha)], [s('tex'), P.tex.join(', ')]].filter(x => x[1]).map(([a, b]) => put(el('div'), el('dt', '', a), el('dd', '', b))));
+      });
+      measure();
+    }
+    // har bir plastina to‘xtaydigan joy va nomlar qatoridagi o‘rni
+    function measure() {
+      const W = box.clientWidth, max = box.scrollWidth - W; if (!W) return;
+      snap = slides.map(li => limit(flat() ? li.offsetLeft - slides[0].offsetLeft : li.offsetLeft - (W - li.offsetWidth) / 2, 0, max)); pins = tabs.map(b => [b.parentNode.offsetLeft, b.offsetWidth]);
+      if (W !== width) { width = W; if (!moving) go(at, true); mark(); } place(); edge();
+    }
+    const edge = () => { const x = rail.scrollLeft; rail.classList.toggle('less', x > 4); rail.classList.toggle('more', x < rail.scrollWidth - rail.clientWidth - 4); };
+    rail.addEventListener('scroll', edge, { passive: true });
+    // karuselning hozirgi o‘rni: 2.5 = uchinchi va to‘rtinchi plastinaning o‘rtasi
+    const where = () => { const x = box.scrollLeft; if (x >= snap[end] - 1) return end; let k = 0; while (k < end - 1 && x >= snap[k + 1]) k++; return limit(k + (x - snap[k]) / (snap[k + 1] - snap[k] || 1), 0, end); };
+    function place() {
+      if (!snap.length) return; const p = where(), n = Math.round(p), a = Math.floor(p), b = Math.min(end, a + 1), u = calm.matches ? Math.round(p - a) : p - a;
+      slides.forEach((li, i) => { const d = calm.matches ? Math.sign(i - n) : limit(i - p, -1, 1); li.style.setProperty('--turn', calm.matches ? 0 : d.toFixed(4)); li.style.setProperty('--near', (1 - Math.abs(d)).toFixed(4)); });
+      [0, 1].forEach(k => { const v = pins[a][k] + (pins[b][k] - pins[a][k]) * u; rail.style.setProperty(k ? '--s' : '--x', k ? (v / 100).toFixed(4) : v.toFixed(1) + 'px'); });
+      if (n !== at) { at = n; mark(); arrange(); }
+    }
+    // oldindagi loyiha: nomi yonadi, qolgan plastinalar bosilganda oldinga chiqadi
+    function mark() {
+      const held = document.activeElement;
+      tabs.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      slides.forEach((li, i) => { const side = i !== at && !flat(); li.classList.toggle('side', side); cards[i].inert = side; });
+      prev.setAttribute('aria-disabled', at === 0); next.setAttribute('aria-disabled', at === end);
+      if (held === prev && at === 0) next.focus({ preventScroll: true }); if (held === next && at === end) prev.focus({ preventScroll: true });
+      if (pins.length) rail.scrollTo({ left: pins[at][0] - (rail.clientWidth - pins[at][1]) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+    }
+    function go(i, now) { to = limit(i, 0, end); if (snap.length) box.scrollTo({ left: snap[to], behavior: now || calm.matches ? 'instant' : 'smooth' }); }
+    function step(d) {
+      const from = to !== null ? to : at; let i = from + d; while (i > 0 && i < end && snap[i] === snap[from]) i += d;
+      if (i < 0 || i > end) return false; go(i); $('#reelSay').textContent = cards[i].getAttribute('aria-label'); return true;
+    }
+    prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    deck.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.ctrlKey || e.altKey || e.metaKey || e.target.matches('input')) return;
+      e.preventDefault(); if (step(d) && !e.target.matches('.turn')) tabs[to].focus({ preventScroll: true });
+    });
+    box.addEventListener('click', e => { const i = slides.indexOf(e.target.closest('#reel > li')); if (i >= 0 && slides[i].classList.contains('side')) go(i); });
+    for (const n of ['pointerdown', 'wheel']) box.addEventListener(n, () => { to = null; }, { passive: true });
+    // to‘xtaganda oldindagi sahna jonlanadi. Yorliqlar qayta o‘lchanadi: plastina endi burilmagan
+    const stop = () => { clearTimeout(timer); if (!moving) return; moving = false; to = null; arrange(); const v = views && views[at]; if (v && !page) v.refresh(); };
+    box.addEventListener('scroll', () => { place(); if (!moving) { moving = used = true; arrange(); } clearTimeout(timer); timer = setTimeout(stop, 170); }, { passive: true });
+    box.addEventListener('scrollend', stop);
+    const ro = new ResizeObserver(measure); [box, ...tabs].forEach(e => ro.observe(e));
+
+    /* 3D navbati: oldindagi sahna harakatda, ikki yonidagilar bitta kadrda tinch turadi, uzoqdagilarning kichik surati qoladi */
+    // yangi sahna faqat sahifa tinch turganda quriladi: aylantirayotganda qotish bo‘lmaydi
+    addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true });
+    const quiet = () => performance.now() - rolled > 220;
+    function arrange() {
+      if (!views) return;
+      const goal = moving ? to : at;
+      views.forEach((v, i) => {
+        if (ids[i] === page) return; const far = Math.abs(i - at), soon = goal !== null && Math.abs(i - goal) < 2;
+        v.stage(!seen || page ? 0 : !v.built ? (far || moving || !quiet() ? 0 : 2) : !moving ? (far ? (far < 3 ? 1 : 0) : 2) : soon || (v.on && far < 3) ? 1 : 0);
+      });
+      feed();
+    }
+    // oldindagi va yonidagi sahnalar bittadan tayyorlanadi. Karusel ishlatila boshlagach, yana bir qadam naridagisi ham tayyor turadi
+    const wanted = () => views.map((v, i) => [v, Math.abs(i - at)]).filter(([v, far]) => !v.drawn && far <= (used ? 2 : 1)).sort((a, b) => a[1] - b[1]).map(x => x[0])[0];
+    const later = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 900 }) : f => setTimeout(f, 60);
+    function feed() {
+      if (busy || !near || page || moving || !wanted()) return; busy = true;
+      setTimeout(() => later(() => {
+        busy = false; if (moving || !near || page) return; if (!quiet()) return feed();
+        const v = wanted(); if (v) v.prepare(); arrange();
+      }), 120);
+    }
+    const watch = (margin, f) => { const cb = es => f(es[es.length - 1].isIntersecting); let io; try { io = new IntersectionObserver(cb, { root: document, rootMargin: margin }); } catch { io = new IntersectionObserver(cb, { rootMargin: margin }); } io.observe(box); };
+    watch('80px', on => { seen = on; arrange(); }); watch('900px', on => { near = on; if (views) feed(); });
+    return {
+      label, arrange,
+      flat() { width = 0; mark(); measure(); },
+      show(id) { const b = box.getBoundingClientRect(); seen = b.bottom > -80 && b.top < innerHeight + 80; near = near || seen; at = Math.max(0, ids.indexOf(id)); width = 0; measure(); arrange(); },
+      join(all) { views = ids.map(id => all[LOYIHA[id].stage]); arrange(); }
+    };
+  })();
 
   /* ---------- Aloqa formasi: matn Telegramda ochiladi ---------- */
   const form = $('#form'), err = $('#err'), compose = () => {
@@ -203,9 +300,9 @@
     });
     $('#noBtn').addEventListener('click', () => V.no.near()); $('#noK').addEventListener('input', e => { $('#noL').textContent = e.target.value; V.no.limit(+e.target.value); });
 
-    const wa = $$('#waS li'); S.waste($('#waGl'), i => wa.forEach((li, j) => li.classList.toggle('on', i === j)));
-    S.sentinel($('#seGl'), $$('.haze [data-part]'));
-    S.course($('#edGl'), $$('#edGl p'));
+    const wa = $$('#waS li'); V.wa = S.waste($('#waGl'), i => wa.forEach((li, j) => li.classList.toggle('on', i === j)));
+    V.se = S.sentinel($('#seGl'), $$('.se-stage [data-part]'));
+    V.ed = S.course($('#edGl'), $$('#edGl p'));
     V.pr = S.printer($('#prGl'), n => { $('#prV').textContent = n; if (document.activeElement !== $('#prK')) $('#prK').value = n; }); $('#prK').addEventListener('input', e => { V.pr.set(+e.target.value); $('#prV').textContent = e.target.value; });
 
     S.board($('#board'), $$('.pins.l li > span'), $$('.pins.r li > span'));
@@ -219,11 +316,12 @@
     } });
     const over = n => { $('#roA').setAttribute('aria-pressed', !n); $('#roB').setAttribute('aria-pressed', n); V.ros.top(n); }; $('#roA').addEventListener('click', () => over(false)); $('#roB').addEventListener('click', () => over(true));
     V.guest = S.guest($('#guest'));
-    V.ready = true; if (page) draw(page);
+    V.stages = { together: V.to, heat: V.he, bell: V.be, sumo: V.su, noise: V.no, waste: V.wa, sentinel: V.se, education: V.ed, printing: V.pr };
+    reel.join(V.stages); V.ready = true; if (page) draw(page);
   }
   // 3D ochilmasa: qadamlar rasm va matn bilan ishlaydi
   const plain = () => {
-    root.classList.add('no3d'); if (page) draw(page); school.run();
+    root.classList.add('no3d'); reel.flat(); if (page) draw(page); school.run();
     const to = $$('#toSteps button'), br = $$('#brSteps button'), pic = $$('#toGl img');
     const chat = i => { toStep = i; mark(to, i); caption(); pic.forEach((x, k) => { x.src = `img/together/${'ab'[k]}${i + 1}.webp`; }); };
     const path = i => { brStep = i; mark(br, i); $('#brCap').textContent = L(SOZ.koprik[i]); };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mirodil Qosimov portfoliosi</title>
-<meta name="claude:search" content="Portfolio of Mirodil Qosimov, a robotics teacher, engineer and developer. It shows nine projects with their real stage: the Together mobile app, the Andijan region heating monitoring system, an ESP32 automatic school bell with a working timetable demo, an Arduino sumo robot, an ESP32 noise monitor, AI waste sorting, Sentinel X1, robotics curricula and 3D printing. Portrait, interactive 3D models, technical skills, teaching approach, goals with a browser simulation of a planned ROS mobile robot, and a contact form, in Uzbek, Russian and English.">
+<meta name="claude:search" content="Portfolio of Mirodil Qosimov, a robotics teacher, engineer and developer. It shows nine projects in a 3D carousel, each with its real stage: the Together mobile app, the Andijan region heating monitoring system, an ESP32 automatic school bell with a working timetable demo, an Arduino sumo robot, an ESP32 noise monitor, AI waste sorting, Sentinel X1, robotics curricula and 3D printing. Portrait, interactive 3D models, technical skills, teaching approach, goals with a browser simulation of a planned ROS mobile robot, and a contact form, in Uzbek, Russian and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mirodil Qosimov: robototexnika o‘qituvchisi, muhandis va dasturchi. Arduino, ESP32, IoT va Flutter loyihalari, robototexnika ta’limi.">
 <meta name="theme-color" content="#07090c">
@@ -97,164 +97,182 @@
   </div>
 </section>
 
-<!-- ================= Loyihalar ================= -->
-<section id="projects">
-  <div class="split pad head">
-    <h2 data-t="p_h2">Loyihalar</h2>
+<!-- ================= Loyihalar: karusel ================= -->
+<!-- Yangi loyiha: shu ro‘yxatga bitta <li id="p-..."> va js/content.js dagi LOYIHA ga xuddi shu tartibda bitta yozuv qo‘shiladi -->
+<section class="projects" id="projects">
+  <div class="split pad-x">
+    <h2 id="projT" data-t="p_h2">Loyihalar</h2>
     <p class="lead" data-t="p_lead">Har birining holati ochiq yozilgan: konsept, ishlab chiqish yoki amaliy ish.</p>
   </div>
+  <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-labelledby="projT">
+    <ul class="rail" id="rail"></ul>
+    <button type="button" class="turn" id="prev" data-aria="oldingi" aria-label="Oldingi loyiha"></button>
+    <button type="button" class="turn" id="next" data-aria="keyingi" aria-label="Keyingi loyiha"></button>
+    <p class="vh" id="reelSay" role="status"></p>
+    <ul class="reel" id="reel">
 
-  <!-- Together -->
-  <article class="to" id="p-together">
-    <div class="to-text">
-      <h3 class="big">Together</h3>
-      <p class="stat dev" data-t="st_together">Ishlab chiqilmoqda</p>
-      <p data-t="to_d">Ikki yaqin inson uchun mo‘ljallangan shaxsiy mobil ilova. Maqsadi: ikki foydalanuvchi o‘rtasida xavfsiz, qulay va xususiy raqamli muhit yaratish.</p>
-      <ol class="steps" id="toSteps">
-        <li><button type="button"><b data-t="to_1h">Kod</b><span data-t="to_1p">Bir tomon 6 belgili kod yaratadi. Kod 10 daqiqa amal qiladi.</span></button></li>
-        <li><button type="button"><b data-t="to_2h">So‘rov</b><span data-t="to_2p">Ikkinchi tomon kodni kiritib, so‘rov yuboradi.</span></button></li>
-        <li><button type="button"><b data-t="to_3h">Tasdiq</b><span data-t="to_3p">Bog‘lanish faqat birinchi tomon rozi bo‘lsa amalga oshadi.</span></button></li>
-        <li><button type="button"><b data-t="to_4h">Suhbat</b><span data-t="to_4p">Yozishmalar faqat shu ikki kishiga ko‘rinadi.</span></button></li>
-      </ol>
-      <p class="links"><a class="go" href="#together" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://github.com/mirodiljon/togetherapp">GitHub</a></p>
-    </div>
-    <div class="stage to-stage" data-stage="together">
-      <div class="gl" id="toGl"><img src="img/together/a4.webp" alt="Together: suhbat ekrani, yorug‘ rejim" width="309" height="669" loading="lazy"><img src="img/together/b4.webp" alt="Together: bosh sahifa, tungi rejim" width="309" height="669" loading="lazy"></div>
-      <p class="cap" id="toCap" aria-live="polite"></p>
-      <p class="note" data-t="to_note">Ekranlar ilovaning o‘zidan olingan, ismlar va xabarlar namuna.</p>
-    </div>
-  </article>
-
-  <!-- Andijon viloyati issiqlik monitoring tizimi -->
-  <article class="he" id="p-heat">
-    <div class="stage he-stage" data-stage="heat">
-      <div class="gl" id="heGl"><p class="he-tag" id="heTag"><b></b><span></span><i></i></p></div>
-      <div class="he-ui">
-        <button class="btn" id="heBtn" type="button" data-t="he_off">Kotyolni o‘chirish</button>
-        <ul class="ramp"><li><b data-t="he_s1">Ishlamayapti</b><span>20–40°</span></li><li><b data-t="he_s2">O‘rta</b><span>40–50°</span></li><li><b data-t="he_s3">Faol</b><span data-t="he_r3">50° dan yuqori</span></li></ul>
+    <!-- Together -->
+    <li id="p-together"><article class="card">
+      <div class="text">
+        <h3>Together</h3>
+        <p class="stat dev" data-t="st_together">Ishlab chiqilmoqda</p>
+        <p data-t="to_d">Ikki yaqin inson uchun mo‘ljallangan shaxsiy mobil ilova. Maqsadi: ikki foydalanuvchi o‘rtasida xavfsiz, qulay va xususiy raqamli muhit yaratish.</p>
+        <ol class="steps" id="toSteps">
+          <li><button type="button"><b data-t="to_1h">Kod</b><span data-t="to_1p">Bir tomon 6 belgili kod yaratadi. Kod 10 daqiqa amal qiladi.</span></button></li>
+          <li><button type="button"><b data-t="to_2h">So‘rov</b><span data-t="to_2p">Ikkinchi tomon kodni kiritib, so‘rov yuboradi.</span></button></li>
+          <li><button type="button"><b data-t="to_3h">Tasdiq</b><span data-t="to_3p">Bog‘lanish faqat birinchi tomon rozi bo‘lsa amalga oshadi.</span></button></li>
+          <li><button type="button"><b data-t="to_4h">Suhbat</b><span data-t="to_4p">Yozishmalar faqat shu ikki kishiga ko‘rinadi.</span></button></li>
+        </ol>
+        <p class="links"><a class="go" href="#together" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://github.com/mirodiljon/togetherapp">GitHub</a></p>
       </div>
-      <p class="note" data-t="he_note">Harorat va holatlar namuna, real ma’lumotlar tizimning o‘zida. Istalgan tumanni bosing: kotyoli o‘chadi yoki yonadi.</p>
-    </div>
-    <div class="he-text">
-      <h3 class="big" data-t="he_h">Andijon viloyati issiqlik monitoring tizimi</h3>
-      <p class="stat work" data-t="st_heat">Onlayn veb-tizim</p>
-      <p data-t="he_d">Viloyatdagi qozonxonalar va bino xonalari haroratini real vaqtda kuzatadigan veb-tizim. ESP32 modullari ma’lumot yuboradi, tizim uni me’yor bilan solishtirib, qaysi kotyol ishlayotganini va qaysi bino sovuq qolganini ko‘rsatadi.</p>
-      <p class="links"><a class="go" href="#heat" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://issiqlik.yaxshihayot.uz" data-t="he_open">Tizimni ochish</a></p>
-    </div>
-  </article>
-
-  <!-- ESP32 avtoqo‘ng‘iroq -->
-  <article class="be" id="p-bell">
-    <div class="be-text">
-      <h3 class="big" data-t="be_h">ESP32 asosidagi avtoqo‘ng‘iroq</h3>
-      <p class="stat dev" data-t="st_bell">Ishlab chiqilmoqda</p>
-      <p data-t="be_d">Dars jadvali bo‘yicha qo‘ng‘iroqni o‘zi chaladigan qurilma. ESP32 vaqtni kuzatib boradi, dars boshlanganda va tugaganda qo‘ng‘iroqni yoqadi, bir necha soniyadan keyin o‘chiradi.</p>
-      <p class="links"><a class="go" href="#bell" data-t="p_page">Loyiha sahifasi</a></p>
-    </div>
-    <div class="stage be-stage" data-stage="bell">
-      <div class="gl" id="beGl"></div>
-      <div class="be-ui">
-        <p class="be-now" id="beNow"><b></b><span></span></p>
-        <button type="button" class="btn" id="beBtn" data-t="be_btn">Qo‘ng‘iroqni chalish</button>
-        <div class="day" id="beDay"><ol></ol><p class="needle"><output></output></p></div>
-        <p class="note" data-t="be_note">Vaqt tezlashtirilgan, jadval va qurilma ko‘rinishi namuna. Darsni tanlang yoki gumbazni bosing: qo‘ng‘iroq ovoz bilan chalinadi.</p>
+      <div class="stage to-stage" data-stage="together">
+        <div class="gl" id="toGl"><img src="img/together/a4.webp" alt="Together: suhbat ekrani, yorug‘ rejim" width="309" height="669" loading="lazy"><img src="img/together/b4.webp" alt="Together: bosh sahifa, tungi rejim" width="309" height="669" loading="lazy"></div>
+        <p class="cap" id="toCap" aria-live="polite"></p>
+        <p class="note" data-t="to_note">Ekranlar ilovaning o‘zidan olingan, ismlar va xabarlar namuna.</p>
       </div>
-    </div>
-  </article>
+    </article></li>
 
-  <!-- Sumo robot -->
-  <article class="su" id="p-sumo">
-    <div class="su-text">
-      <h3 class="big" data-t="su_h">Arduino sumo robot</h3>
-      <p class="stat dev" data-t="st_sumo">Muhandislik konsepti, ishlab chiqilmoqda</p>
-      <p data-t="su_d">Sensorlar yordamida raqibni aniqlash va belgilangan maydonda avtonom harakatlanish uchun mo‘ljallangan robot konsepsiyasi.</p>
-      <p class="links"><a class="go" href="#sumo" data-t="p_page">Loyiha sahifasi</a></p>
-    </div>
-    <div class="stage su-stage" data-stage="sumo">
-      <div class="gl" id="suGl"></div>
-      <ul class="parts l">
-        <li><button type="button" data-part="nano" data-side="l"><b>Arduino Nano</b><span data-t="su_nano">boshqaruv</span></button></li>
-        <li><button type="button" data-part="sonarL" data-side="l"><b>HC-SR04, 3 <i data-t="su_pc">ta</i></b><span data-t="su_sonar">raqibni aniqlash</span></button></li>
-        <li><button type="button" data-part="base" data-side="l"><b data-t="su_base">Shassi</b></button></li>
-        <li><button type="button" data-part="wheelL" data-side="l"><b data-t="su_wheel">G‘ildirak</b><span>68 mm</span></button></li>
-      </ul>
-      <ul class="parts r">
-        <li><button type="button" data-part="l298" data-side="r"><b>L298N</b><span data-t="su_l298">motor drayveri</span></button></li>
-        <li><button type="button" data-part="pot" data-side="r"><b data-t="su_pot">Potensiometr</b></button></li>
-        <li><button type="button" data-part="motorR" data-side="r"><b data-t="su_motor">TT DC motor</b><span>200 RPM</span></button></li>
-      </ul>
-      <label class="knob need3d"><span data-t="su_in">Yig‘ilgan</span><input type="range" id="suK" min="0" max="100" value="0" data-aria="su_k" aria-label="Qismlarga ajratish"><span data-t="su_out">Ajratilgan</span></label>
-      <p class="note need3d" data-t="su_note">Bu 3D model, tayyor qurilma fotosurati emas.</p>
-    </div>
-  </article>
+    <!-- Andijon viloyati issiqlik monitoring tizimi -->
+    <li id="p-heat"><article class="card">
+      <div class="text">
+        <h3 data-t="he_h">Andijon viloyati issiqlik monitoring tizimi</h3>
+        <p class="stat work" data-t="st_heat">Onlayn veb-tizim</p>
+        <p data-t="he_d">Viloyatdagi qozonxonalar va bino xonalari haroratini real vaqtda kuzatadigan veb-tizim. ESP32 modullari ma’lumot yuboradi, tizim uni me’yor bilan solishtirib, qaysi kotyol ishlayotganini va qaysi bino sovuq qolganini ko‘rsatadi.</p>
+        <p class="links"><a class="go" href="#heat" data-t="p_page">Loyiha sahifasi</a><a class="go out" href="https://issiqlik.yaxshihayot.uz" data-t="he_open">Tizimni ochish</a></p>
+      </div>
+      <div class="stage he-stage" data-stage="heat">
+        <div class="gl" id="heGl"><p class="he-tag" id="heTag"><b></b><span></span><i></i></p></div>
+        <div class="he-ui">
+          <button class="btn" id="heBtn" type="button" data-t="he_off">Kotyolni o‘chirish</button>
+          <ul class="ramp"><li><b data-t="he_s1">Ishlamayapti</b><span>20–40°</span></li><li><b data-t="he_s2">O‘rta</b><span>40–50°</span></li><li><b data-t="he_s3">Faol</b><span data-t="he_r3">50° dan yuqori</span></li></ul>
+        </div>
+        <p class="note" data-t="he_note">Harorat va holatlar namuna, real ma’lumotlar tizimning o‘zida. Istalgan tumanni bosing: kotyoli o‘chadi yoki yonadi.</p>
+      </div>
+    </article></li>
 
-  <!-- Shovqin monitoringi -->
-  <article class="no" id="p-noise">
-    <div class="split pad">
-      <div>
-        <h3 class="big" data-t="no_h">ESP32 shovqin monitoringi</h3>
+    <!-- ESP32 avtoqo‘ng‘iroq -->
+    <li id="p-bell"><article class="card">
+      <div class="text">
+        <h3 data-t="be_h">ESP32 asosidagi avtoqo‘ng‘iroq</h3>
+        <p class="stat dev" data-t="st_bell">Ishlab chiqilmoqda</p>
+        <p data-t="be_d">Dars jadvali bo‘yicha qo‘ng‘iroqni o‘zi chaladigan qurilma. ESP32 vaqtni kuzatib boradi, dars boshlanganda va tugaganda qo‘ng‘iroqni yoqadi, bir necha soniyadan keyin o‘chiradi.</p>
+        <p class="links"><a class="go" href="#bell" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+      <div class="stage be-stage" data-stage="bell">
+        <div class="gl" id="beGl"></div>
+        <div class="be-ui">
+          <p class="be-now" id="beNow"><b></b><span></span></p>
+          <button type="button" class="btn" id="beBtn" data-t="be_btn">Qo‘ng‘iroqni chalish</button>
+          <div class="day" id="beDay"><ol></ol><p class="needle"><output></output></p></div>
+          <p class="note" data-t="be_note">Vaqt tezlashtirilgan, jadval va qurilma ko‘rinishi namuna. Darsni tanlang yoki gumbazni bosing: qo‘ng‘iroq ovoz bilan chalinadi.</p>
+        </div>
+      </div>
+    </article></li>
+
+    <!-- Sumo robot -->
+    <li id="p-sumo"><article class="card">
+      <div class="text">
+        <h3 data-t="su_h">Arduino sumo robot</h3>
+        <p class="stat dev" data-t="st_sumo">Muhandislik konsepti, ishlab chiqilmoqda</p>
+        <p data-t="su_d">Sensorlar yordamida raqibni aniqlash va belgilangan maydonda avtonom harakatlanish uchun mo‘ljallangan robot konsepsiyasi.</p>
+        <p class="links"><a class="go" href="#sumo" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+      <div class="stage su-stage" data-stage="sumo">
+        <div class="gl" id="suGl"></div>
+        <ul class="parts l">
+          <li><button type="button" data-part="nano" data-side="l"><b>Arduino Nano</b><span data-t="su_nano">boshqaruv</span></button></li>
+          <li><button type="button" data-part="sonarL" data-side="l"><b>HC-SR04, 3 <i data-t="su_pc">ta</i></b><span data-t="su_sonar">raqibni aniqlash</span></button></li>
+          <li><button type="button" data-part="base" data-side="l"><b data-t="su_base">Shassi</b></button></li>
+          <li><button type="button" data-part="wheelL" data-side="l"><b data-t="su_wheel">G‘ildirak</b><span>68 mm</span></button></li>
+        </ul>
+        <ul class="parts r">
+          <li><button type="button" data-part="l298" data-side="r"><b>L298N</b><span data-t="su_l298">motor drayveri</span></button></li>
+          <li><button type="button" data-part="pot" data-side="r"><b data-t="su_pot">Potensiometr</b></button></li>
+          <li><button type="button" data-part="motorR" data-side="r"><b data-t="su_motor">TT DC motor</b><span>200 RPM</span></button></li>
+        </ul>
+        <label class="knob need3d"><span data-t="su_in">Yig‘ilgan</span><input type="range" id="suK" min="0" max="100" value="0" data-aria="su_k" aria-label="Qismlarga ajratish"><span data-t="su_out">Ajratilgan</span></label>
+        <p class="note need3d" data-t="su_note">Bu 3D model, tayyor qurilma fotosurati emas.</p>
+      </div>
+    </article></li>
+
+    <!-- Shovqin monitoringi -->
+    <li id="p-noise"><article class="card">
+      <div class="text">
+        <h3 data-t="no_h">ESP32 shovqin monitoringi</h3>
         <p class="stat idea" data-t="st_noise">Prototip konsepti</p>
-      </div>
-      <div>
         <p data-t="no_d">Xonadagi shovqin darajasini kuzatish va belgilangan chegaraga yetganda Telegram orqali ogohlantirish yuborishga mo‘ljallangan IoT tizimi.</p>
         <p class="links"><a class="go" href="#noise" data-t="p_page">Loyiha sahifasi</a></p>
       </div>
-    </div>
-    <div class="stage no-stage" data-stage="noise">
-      <div class="gl" id="noGl"></div>
-      <div class="tg" id="tg" role="status"><b>Telegram bot</b><span id="tgText"></span></div>
-      <div class="no-ui need3d">
-        <button type="button" class="btn" id="noBtn" data-t="no_btn">Shovqin qilish</button>
-        <label class="lim"><span><i data-t="no_lim">Chegara</i> <output id="noL">2400</output></span><input type="range" id="noK" min="900" max="3800" step="50" value="2400"></label>
-        <p class="now"><i data-t="no_now">Mikrofon</i> <output id="noV">420</output></p>
-        <p class="note" data-t="no_note">Maydonga bosing: ovoz o‘sha yerdan tarqaladi. Bu brauzerdagi simulyatsiya, real o‘lchov emas.</p>
+      <div class="stage no-stage" data-stage="noise">
+        <div class="gl" id="noGl"></div>
+        <div class="tg" id="tg" role="status"><b>Telegram bot</b><span id="tgText"></span></div>
+        <div class="no-ui need3d">
+          <button type="button" class="btn" id="noBtn" data-t="no_btn">Shovqin qilish</button>
+          <label class="lim"><span><i data-t="no_lim">Chegara</i> <output id="noL">2400</output></span><input type="range" id="noK" min="900" max="3800" step="50" value="2400"></label>
+          <p class="now"><i data-t="no_now">Mikrofon</i> <output id="noV">420</output></p>
+          <p class="note" data-t="no_note">Maydonga bosing: ovoz o‘sha yerdan tarqaladi. Bu brauzerdagi simulyatsiya, real o‘lchov emas.</p>
+        </div>
       </div>
-    </div>
-  </article>
+    </article></li>
 
-  <!-- Qolgan to‘rtta loyiha -->
-  <div class="four pad">
-    <article id="p-waste">
-      <div class="stage mist" data-stage="waste">
+    <!-- Chiqindi saralash -->
+    <li id="p-waste"><article class="card">
+      <div class="text">
+        <h3 data-t="wa_h">AI asosida chiqindilarni saralash</h3>
+        <p class="stat idea" data-t="st_waste">Loyiha konsepti</p>
+        <p data-t="wa_d">Kamera orqali chiqindilarni aniqlash va ularni turli toifalarga ajratish konsepsiyasi.</p>
+        <p class="links"><a class="go" href="#waste" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+      <div class="stage wa-stage" data-stage="waste">
         <div class="gl" id="waGl"></div>
         <ol class="flow4" id="waS"><li data-t="wa_1">Tasvir olish</li><li data-t="wa_2">Obyektni tanish</li><li data-t="wa_3">Toifalash</li><li data-t="wa_4">Aqlli boshqaruv</li></ol>
       </div>
-      <h3 data-t="wa_h">AI asosida chiqindilarni saralash</h3>
-      <p class="stat idea" data-t="st_waste">Loyiha konsepti</p>
-      <p data-t="wa_d">Kamera orqali chiqindilarni aniqlash va ularni turli toifalarga ajratish konsepsiyasi.</p>
-      <p class="links"><a class="go" href="#waste" data-t="p_page">Loyiha sahifasi</a></p>
-    </article>
-    <article id="p-sentinel">
-      <div class="stage haze" data-stage="sentinel">
+    </article></li>
+
+    <!-- Sentinel X1 -->
+    <li id="p-sentinel"><article class="card">
+      <div class="text">
+        <h3>Sentinel X1</h3>
+        <p class="stat idea" data-t="st_sentinel">Konsept ishlab chiqilmoqda</p>
+        <p data-t="se_d">Turli elektron modullar, mikrokontrollerlar va dasturiy imkoniyatlarni birlashtiruvchi portativ elektronika platformasi konsepsiyasi.</p>
+        <p class="links"><a class="go" href="#sentinel" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+      <div class="stage se-stage" data-stage="sentinel">
         <div class="gl" id="seGl"></div>
         <ul class="parts mini l"><li><span data-part="modul" data-side="l" data-t="se_m">Elektron modullar</span></li><li><span data-part="korpus" data-side="l" data-t="se_k">Korpus</span></li></ul>
         <ul class="parts mini r"><li><span data-part="dastur" data-side="r" data-t="se_d2">Dasturiy qatlam</span></li><li><span data-part="plata" data-side="r" data-t="se_p">Kontroller platasi</span></li></ul>
       </div>
-      <h3>Sentinel X1</h3>
-      <p class="stat idea" data-t="st_sentinel">Konsept ishlab chiqilmoqda</p>
-      <p data-t="se_d">Turli elektron modullar, mikrokontrollerlar va dasturiy imkoniyatlarni birlashtiruvchi portativ elektronika platformasi konsepsiyasi.</p>
-      <p class="links"><a class="go" href="#sentinel" data-t="p_page">Loyiha sahifasi</a></p>
-    </article>
-    <article id="p-printing">
-      <div class="stage haze" data-stage="printing">
-        <div class="gl" id="prGl"></div>
-        <label class="knob need3d"><span><i data-t="pr_l">Qatlam</i> <output id="prV">0</output></span><input type="range" id="prK" min="0" max="64" value="0"></label>
+    </article></li>
+
+    <!-- O‘quv dasturlari -->
+    <li id="p-education"><article class="card">
+      <div class="text">
+        <h3 data-t="ed_h">Robototexnika o‘quv dasturlari</h3>
+        <p class="stat dev" data-t="st_education">O‘quv dasturi ishlab chiqilmoqda</p>
+        <p data-t="ed_d">Turli yoshdagi o‘quvchilar uchun robototexnika va muhandislik o‘quv dasturlari: LEGO WeDo, Arduino va Znatok.</p>
+        <p class="links"><a class="go" href="#education" data-t="p_page">Loyiha sahifasi</a></p>
       </div>
-      <h3 data-t="pr_h">3D chop etish va prototiplash</h3>
-      <p class="stat work" data-t="st_printing">Amaliy yo‘nalish</p>
-      <p data-t="pr_d">Mexanik qismlar, robototexnika detallari va prototiplarni FDM usulida chop etish. Printer: Creality Ender 3 V3 SE.</p>
-      <p class="links"><a class="go" href="#printing" data-t="p_page">Loyiha sahifasi</a></p>
-    </article>
-    <article id="p-education">
-      <div class="stage mist" data-stage="education">
+      <div class="stage ed-stage" data-stage="education">
         <div class="gl course" id="edGl"><p><b>LEGO WeDo</b><span data-t="ed_1">72 mavzu</span></p><p><b data-t="ed_2h">Arduino, 5-sinf</b><span data-t="ed_2">64 mavzu</span></p><p><b data-t="ed_3h">Arduino, 6-sinf</b><span data-t="ed_3">64 mavzu</span></p></div>
         <p class="note need3d" data-t="ed_note">Har bir tugma bitta mavzu.</p>
       </div>
-      <h3 data-t="ed_h">Robototexnika o‘quv dasturlari</h3>
-      <p class="stat dev" data-t="st_education">O‘quv dasturi ishlab chiqilmoqda</p>
-      <p data-t="ed_d">Turli yoshdagi o‘quvchilar uchun robototexnika va muhandislik o‘quv dasturlari: LEGO WeDo, Arduino va Znatok.</p>
-      <p class="links"><a class="go" href="#education" data-t="p_page">Loyiha sahifasi</a></p>
-    </article>
+    </article></li>
+
+    <!-- 3D chop etish -->
+    <li id="p-printing"><article class="card">
+      <div class="text">
+        <h3 data-t="pr_h">3D chop etish va prototiplash</h3>
+        <p class="stat work" data-t="st_printing">Amaliy yo‘nalish</p>
+        <p data-t="pr_d">Mexanik qismlar, robototexnika detallari va prototiplarni FDM usulida chop etish. Printer: Creality Ender 3 V3 SE.</p>
+        <p class="links"><a class="go" href="#printing" data-t="p_page">Loyiha sahifasi</a></p>
+      </div>
+      <div class="stage pr-stage" data-stage="printing">
+        <div class="gl" id="prGl"></div>
+        <label class="knob need3d"><span><i data-t="pr_l">Qatlam</i> <output id="prV">0</output></span><input type="range" id="prK" min="0" max="64" value="0"></label>
+      </div>
+    </article></li>
+
+    </ul>
   </div>
 </section>
 
