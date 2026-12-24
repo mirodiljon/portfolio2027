@@ -1,11 +1,15 @@
 # Qolgan ishlar
 
-Bu yerda boshlanmagan yoki to‘xtatib turilgan ishlar yozilgan. Hech biri saytda hali ko‘rinmaydi.
+Bu yerda boshlanmagan, to‘xtatib turilgan yoki sizning qadamingizni kutayotgan ishlar yozilgan.
+
+## Formani botga ulash
+
+Kod tayyor va sinalgan. Sayt Cloudflare’ga joylanib, bot tokeni va hisob raqami kiritilgach ishlay boshlaydi: qadamlari README dagi “Internetga joylash” bo‘limida.
 
 ## 1. Yorug‘ va tungi rejim aniq farq qilsin
 
-- Ehtimoliy sabab: `css/style.css` dagi ranglar `light-dark()` bilan berilgan, uni eski brauzerlar tushunmaydi (Chrome 123 va Safari 17.5 dan oldingilari). Ranglarni har bir rejim uchun alohida o‘zgaruvchi qilib yozish kerak.
-- 3D modellar ikkala rejimda ham qora ko‘rinadi. Yorug‘ rejimda korpus ranglari va yoritish ochroq bo‘lsin.
+- Asosiy sababi topildi va tuzatildi: Claude oynasi yorug‘ mavzuda bo‘lsa, saytning tungi ranglarini o‘zinikiga almashtirib qo‘yar edi. Endi har bir rejimning ranglari alohida yozilgan va oynaga bog‘liq emas.
+- Qolgani: 3D modellar ikkala rejimda ham qora ko‘rinadi. Yorug‘ rejimda korpus ranglari va yoritish ochroq bo‘lsin.
 
 ## 2. Sayt va 3D modellar qotmasdan yuklansin
 

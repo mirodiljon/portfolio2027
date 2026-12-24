@@ -1,8 +1,8 @@
 // 3D model ustidagi yorliqlar bir-birini va matnni yopmaydi, plastinadan chiqmaydi.
-// node tests/labels.js [uz|ru|en] [heat,sumo,sentinel,education,ros] [390,1280 ...]
+// node tests/labels.js [uz|ru|en] [gears,heat,sumo,sentinel,education,ros] [390,1280 ...]
 'use strict';
 const { open, visit, run } = require('./helper');
-const a = process.argv.slice(2), lang = a.find(x => /^(uz|ru|en)$/.test(x)) || 'uz', ids = (a.find(x => /^[a-z,]{3,}$/.test(x)) || 'heat,sumo,sentinel,education,ros').split(','), W = (a.find(x => /^\d/.test(x)) || '360,390,768,1024,1200,1440,1920').split(',').map(Number);
+const a = process.argv.slice(2), lang = a.find(x => /^(uz|ru|en)$/.test(x)) || 'uz', ids = (a.find(x => /^[a-z,]{3,}$/.test(x)) || 'gears,heat,sumo,sentinel,education,ros').split(','), W = (a.find(x => /^\d/.test(x)) || '360,390,768,1024,1200,1440,1920').split(',').map(Number);
 
 const look = ({ sel, card }) => {
   const g = document.querySelector(sel), v = [...window.__views].find(v => v.el === g), out = new Set(); if (!v || !v.built) return ['sahna qurilmadi'];
@@ -25,13 +25,27 @@ const look = ({ sel, card }) => {
   window.__q = t; return [...out];
 };
 
+// tishli g‘ildirak nomi gardishning yorug‘ halqasi ichida turadi, chetiga tegmaydi. Qaytaradi: nomi va halqagacha qolgan joy (piksel)
+const hubs = () => {
+  const el = document.querySelector('#gears'), v = [...window.__views].find(v => v.el === el), box = el.getBoundingClientRect(), G = v.scene.children.filter(g => g.userData.r);
+  const at = (x, z) => { const p = new THREE.Vector3(x, 2.94, z).project(v.cam); return [(p.x + 1) / 2 * box.width, (1 - p.y) / 2 * box.height]; };
+  return [...el.querySelectorAll('span')].map((s, i) => { const { x, z } = G[i].position, q = G[i].userData.r * .544 - .16, [cx, cy] = at(x, z), rx = at(x + q, z)[0] - cx, ry = Math.abs(at(x, z + q)[1] - cy), b = s.getBoundingClientRect(); return [s.textContent, Math.round(rx * Math.sqrt(Math.max(0, 1 - (b.height / 2 / ry) ** 2)) - b.width / 2)]; });
+};
+
 run(`Yorliqlar ${lang}`, async ({ browser, url, ok }) => {
   const p = await open(browser, { viewport: { width: W[0], height: 900 }, lang }); await visit(p, url); const pages = W.filter(w => w !== 360 && w !== 1200);
   for (const id of ids) {
+    if (id === 'gears') {
+      const bad = [], gap = []; for (const w of W) {
+        await p.setViewportSize({ width: w, height: 900 }); await p.evaluate(() => { location.hash = ''; document.querySelector('#gears').scrollIntoView({ block: 'center' }); }); await p.waitForFunction(() => { const v = [...window.__views].find(v => v.el.id === 'gears'); return v && v.built && v.on; }, null, { timeout: 30000 }); await p.waitForTimeout(280);
+        for (const [name, d] of await p.evaluate(hubs)) { gap.push(d); if (d < 3) bad.push(`${w}: ${name} ${d}`); }
+      }
+      ok('tishli g‘ildirak nomlari', !bad.length, bad.length ? '\n    ' + bad.join('\n    ') : `eng kami ${Math.min(...gap)} px`); continue;
+    }
     const ros = id === 'ros'; for (const card of ros ? [false] : [true, false]) {
       const bad = []; await p.evaluate(h => { location.hash = h; }, card ? 'projects' : ros ? 'goals' : id); await p.waitForTimeout(150);
       for (const w of card || ros ? W : pages) {
-        await p.setViewportSize({ width: w, height: 900 }); const sel = ros ? '#roGl' : (card ? '#reel ' : '#page ') + (await p.evaluate(id => '#' + document.querySelector(`[data-stage=${LOYIHA[id].stage}] .gl`).id, ros ? 'heat' : id));
+        await p.setViewportSize({ width: w, height: 900 }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); const sel = ros ? '#roGl' : (card ? '#reel ' : '#page ') + (await p.evaluate(id => '#' + document.querySelector(`[data-stage=${LOYIHA[id].stage}] .gl`).id, ros ? 'heat' : id));
         await p.evaluate(({ sel, id, card }) => { document.querySelector(sel).scrollIntoView({ block: 'center' }); if (card) { const box = document.querySelector('#reel'), li = document.getElementById('p-' + id); box.scrollTo({ left: li.offsetLeft - (box.clientWidth - li.offsetWidth) / 2, behavior: 'instant' }); } }, { sel, id, card });
         await p.waitForFunction(({ sel, id, card }) => { const v = [...window.__views].find(v => v.el === document.querySelector(sel)); return v && v.built && v.on && (!card || !v.rest && !document.getElementById('p-' + id).classList.contains('side')); }, { sel, id, card }, { timeout: 30000 }); await p.waitForTimeout(280);
         for (const x of await p.evaluate(look, { sel, card })) bad.push(`${w}: ${x}`);

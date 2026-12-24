@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mirodil Qosimov portfoliosi</title>
-<meta name="claude:search" content="Portfolio of Mirodil Qosimov, a robotics teacher, engineer and developer. It shows nine projects in a 3D carousel, each with its real stage: the Together mobile app, the Andijan region heating monitoring system, an ESP32 automatic school bell with a working timetable demo, an Arduino sumo robot, an ESP32 noise monitor, AI waste sorting, Sentinel X1, robotics curricula and 3D printing. Portrait, interactive 3D models, technical skills, teaching approach, goals with a browser simulation of a planned ROS mobile robot, and a contact form, in Uzbek, Russian and English.">
+<meta name="claude:search" content="Portfolio of Mirodil Qosimov, a robotics teacher, engineer and developer. Nine projects in a 3D carousel, each with its real stage: Together mobile app, Andijan region heating monitoring, ESP32 automatic school bell with a timetable demo, Arduino sumo robot, ESP32 noise monitor, AI waste sorting, Sentinel X1, robotics curricula and 3D printing. Also a portrait, interactive 3D models, skills, teaching approach, goals with a planned ROS robot, a contact form (name, phone, project) and links to Telegram, a Telegram channel, Instagram and GitHub. In Uzbek, Russian and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mirodil Qosimov: robototexnika o‘qituvchisi, muhandis va dasturchi. Arduino, ESP32, IoT va Flutter loyihalari, robototexnika ta’limi.">
 <meta name="theme-color" content="#07090c">
@@ -12,7 +12,7 @@
 <meta property="og:description" content="Arduino, ESP32, IoT va Flutter loyihalari, robototexnika ta’limi. Interaktiv 3D portfolio.">
 <!-- Domen olganingizdan keyin og:image manzilini to‘liq yozing: https://domeningiz/img/og.jpg -->
 <meta property="og:image" content="img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mirodil Qosimov","jobTitle":"Robotics Teacher and Engineer","sameAs":["https://github.com/mirodiljon","https://t.me/mirodiljon_qosimov"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mirodil Qosimov","jobTitle":"Robotics Teacher and Engineer","sameAs":["https://github.com/mirodiljon","https://t.me/mirodiljon_qosimov","https://www.instagram.com/mirodiljon__qosimov/"]}</script>
 <script>try{if(localStorage.getItem('rejim')=='light')document.documentElement.dataset.mode='light'}catch(e){}</script>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,11 +76,11 @@
     <p class="lead" data-t="a_lead">Maqsadim: texnologiyalarni amaliy yechimlarga aylantirish, yangi qurilmalar yaratish, dasturiy mahsulotlar ishlab chiqish va yosh avlodda muhandislik tafakkurini shakllantirish.</p>
     </div>
   </div>
-  <div class="gl gears" id="gears"><span data-t="a_g1">Texnologiya</span><span data-t="a_g2">Muhandislik</span><span data-t="a_g3">Ta’lim</span></div>
+  <div class="gl gears" id="gears"><span data-t="a_g1">Texnologiya</span><span data-t="a_g3">Ta’lim</span><span data-t="a_g2">Muhandislik</span></div>
   <div class="three">
     <p data-t="a_p1">Dasturiy ta’minot yo‘nalishida Flutter, Dart, Supabase va zamonaviy AI coding vositalari yordamida mobil ilovalar ishlab chiqish ustida ishlayman.</p>
-    <p data-t="a_p2">Muhandislik yo‘nalishida Arduino va ESP32 asosidagi elektron qurilmalar, sensor tizimlari, avtomatlashtirish va IoT loyihalariga qiziqaman.</p>
     <p data-t="a_p3">Robototexnika o‘qituvchisi sifatida o‘quvchilarga elektronika, mexanika va dasturlash asoslarini amaliy loyihalar orqali o‘rgatishga intilaman.</p>
+    <p data-t="a_p2">Muhandislik yo‘nalishida Arduino va ESP32 asosidagi elektron qurilmalar, sensor tizimlari, avtomatlashtirish va IoT loyihalariga qiziqaman.</p>
   </div>
 </section>
 
@@ -379,28 +379,57 @@
   <div class="co-text">
     <h2 data-t="co_h2">Keling, birga foydali narsa quramiz</h2>
     <p data-t="co_p">Men robototexnika, muhandislik, dasturlash va texnologik loyihalar bo‘yicha hamkorlik va yangi imkoniyatlarga ochiqman.</p>
+    <!-- Xabarni server/worker.mjs Telegram botga uzatadi. Bot ulanmagan joyda tugma xabarni Telegram’da tayyor holda ochadi -->
     <form id="form" novalidate>
-      <label for="ism" data-t="co_name">Ismingiz</label>
-      <input id="ism" name="ism" autocomplete="name" maxlength="60" required>
-      <label for="xabar" data-t="co_msg">Loyihangiz yoki taklifingiz</label>
-      <textarea id="xabar" name="xabar" rows="4" maxlength="900" required></textarea>
-      <p class="err" id="err" role="alert"></p>
-      <div class="acts"><a class="btn" id="send" href="https://t.me/mirodiljon_qosimov" target="_blank" rel="noopener" data-t="co_send">Telegramda ochish</a><button class="btn alt" type="button" id="copy" data-t="co_copy">Nusxa olish</button></div>
-      <p class="note" id="sent" role="status" data-t="co_note">Xabar Telegramda tayyor holda ochiladi, yuborish tugmasini o‘sha yerda bosasiz.</p>
+      <div>
+        <label for="ism" data-t="co_name">Ismingiz</label>
+        <input id="ism" name="ism" autocomplete="name" enterkeyhint="next" maxlength="60" required aria-describedby="ismX">
+        <p class="err" id="ismX"></p>
+      </div>
+      <div>
+        <label for="tel" data-t="co_tel">Telefon raqamingiz</label>
+        <input id="tel" name="tel" type="tel" autocomplete="tel" enterkeyhint="next" maxlength="30" placeholder="+998 90 123 45 67" required aria-describedby="telX">
+        <p class="err" id="telX"></p>
+      </div>
+      <div class="all">
+        <label for="xabar" data-t="co_msg">Loyihangiz haqida</label>
+        <textarea id="xabar" name="xabar" rows="4" maxlength="900" required aria-describedby="xabarX"></textarea>
+        <p class="err" id="xabarX"></p>
+      </div>
+      <p class="vh" aria-hidden="true"><label for="sahifa" data-t="co_void">Bo‘sh qoldiring</label><input id="sahifa" name="sahifa" tabindex="-1" autocomplete="off"></p>
+      <button class="btn" id="send" data-t="co_send">Xabar yuborish</button>
+      <div class="fail all" id="fail" hidden>
+        <p role="alert"></p>
+        <div class="acts"><a class="btn alt" id="viaTg" href="https://t.me/mirodiljon_qosimov" target="_blank" rel="noopener" data-t="co_tg">Telegramda ochish</a><button class="btn alt" type="button" id="copy" data-t="co_copy">Nusxa olish</button></div>
+        <p class="note" id="copied" role="status"></p>
+      </div>
+      <p class="note all" data-t="co_note">Xabar to‘g‘ridan-to‘g‘ri Telegram’imga keladi. Ma’lumotlaringiz saytda saqlanmaydi.</p>
     </form>
+    <div class="done" id="done" role="status" tabindex="-1" hidden>
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="rim" d="M12 2H36L46 12V36L36 46H12L2 36V12Z"/><path class="tick" d="M14 25l7.5 7.5L35 17"/></svg>
+      <h3 data-t="co_ok">Xabaringiz yuborildi</h3>
+      <p></p>
+      <button class="btn alt" type="button" id="more" data-t="co_more">Yana xabar yozish</button>
+    </div>
   </div>
-  <div class="co-side">
-    <div class="gl" id="guest"></div>
-    <ul class="soc">
-      <li><a href="https://t.me/mirodiljon_qosimov"><b>Telegram</b><span>@mirodiljon_qosimov</span></a></li>
-      <li><a href="https://github.com/mirodiljon"><b>GitHub</b><span>mirodiljon</span></a></li>
-    </ul>
-  </div>
+  <div class="gl" id="guest"></div>
 </section>
 </main>
 
 <!-- Loyiha sahifalari shu yerda ochiladi (js/app.js, matnlar js/content.js ichida) -->
 <main id="page" hidden></main>
+
+<!-- ================= Ijtimoiy tarmoqlar ================= -->
+<!-- Har bir belgining ikkita rasmi bor: tun (tungi rejim) va kun (yorug‘ rejim). Brauzer faqat ko‘rinib turganini yuklaydi -->
+<section class="social pad-x" id="social" aria-labelledby="soT">
+  <h2 id="soT" data-t="so_h2">Ijtimoiy tarmoqlar</h2>
+  <ul class="ports">
+    <li><a href="https://t.me/mirodiljon_qosimov" target="_blank" rel="noopener"><img class="tun" src="img/tarmoq/telegram-tun.webp" alt="" width="600" height="788" loading="lazy"><img class="kun" src="img/tarmoq/telegram-kun.webp" alt="" width="600" height="788" loading="lazy"><b>Telegram</b><span>@mirodiljon_<wbr>qosimov</span><i data-t="so_tg">Menga yozing</i></a></li>
+    <li><a href="https://t.me/mbsi_robototexnika" target="_blank" rel="noopener"><img class="tun" src="img/tarmoq/kanal-tun.webp" alt="" width="600" height="788" loading="lazy"><img class="kun" src="img/tarmoq/kanal-kun.webp" alt="" width="600" height="788" loading="lazy"><b data-t="so_kn">Telegram kanal</b><span>@mbsi_<wbr>robototexnika</span><i data-t="so_kd">Robototexnika haqida</i></a></li>
+    <li><a href="https://www.instagram.com/mirodiljon__qosimov/" target="_blank" rel="noopener"><img class="tun" src="img/tarmoq/instagram-tun.webp" alt="" width="600" height="788" loading="lazy"><img class="kun" src="img/tarmoq/instagram-kun.webp" alt="" width="600" height="788" loading="lazy"><b>Instagram</b><span>@mirodiljon__<wbr>qosimov</span><i data-t="so_ig">Shaxsiy sahifam</i></a></li>
+    <li><a href="https://github.com/mirodiljon" target="_blank" rel="noopener"><img class="tun" src="img/tarmoq/github-tun.webp" alt="" width="600" height="788" loading="lazy"><img class="kun" src="img/tarmoq/github-kun.webp" alt="" width="600" height="788" loading="lazy"><b>GitHub</b><span>mirodiljon</span><i data-t="so_gh">Loyihalarim kodi</i></a></li>
+  </ul>
+</section>
 
 <footer class="foot pad">
   <p lang="en">Ideas into Engineering. Learning into Innovation.</p>

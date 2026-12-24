@@ -1,11 +1,13 @@
 # Kalit va parollar hech qachon saqlanmaydi
 .env
 .env.*
+.dev.vars*
 *.pem
 *.key
 
 # O‘rnatilgan paketlar, sinov natijalari va arxivlar
 node_modules/
+.wrangler/
 tests/out/
 *.zip
 

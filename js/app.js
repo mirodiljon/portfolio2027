@@ -22,7 +22,7 @@
     $$('[data-aria]').forEach(e => e.setAttribute('aria-label', s(e.dataset.aria))); $$('[data-alt]').forEach(e => { e.alt = s(e.dataset.alt); });
     $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === til));
     $('#heroGl').setAttribute('aria-label', s('robot')); $('#burger').setAttribute('aria-label', s('menyu'));
-    $('#brCap').textContent = L(SOZ.koprik[brStep]); caption(); nightLabel(); ros(); reel.label(); if (school) school.label();
+    $('#brCap').textContent = L(SOZ.koprik[brStep]); caption(); nightLabel(); ros(); reel.label(); contact.label(); if (school) school.label();
     $('meta[name=description]').content = s('tavsif');
     title();
   }
@@ -177,7 +177,8 @@
     for (const n of ['pointerdown', 'wheel']) box.addEventListener(n, () => { to = null; }, { passive: true });
     // to‘xtaganda oldindagi sahna jonlanadi. Yorliqlar qayta o‘lchanadi: plastina endi burilmagan
     const stop = () => { clearTimeout(timer); if (!moving) return; moving = false; to = null; arrange(); const v = views && views[at]; if (v && !page) v.refresh(); };
-    box.addEventListener('scroll', () => { place(); if (!moving) { moving = used = true; arrange(); } clearTimeout(timer); timer = setTimeout(stop, 170); }, { passive: true });
+    // ekran eni o‘zgargan bo‘lsa, avval o‘lchanadi: eski o‘lcham bilan hisoblansa, karusel boshqa loyihaga sakrab ketardi
+    box.addEventListener('scroll', () => { if (box.clientWidth !== width) return measure(); place(); if (!moving) { moving = used = true; arrange(); } clearTimeout(timer); timer = setTimeout(stop, 170); }, { passive: true });
     box.addEventListener('scrollend', stop);
     const ro = new ResizeObserver(measure); [box, ...tabs].forEach(e => ro.observe(e));
 
@@ -214,27 +215,49 @@
     };
   })();
 
-  /* ---------- Aloqa formasi: matn Telegramda ochiladi ---------- */
-  const form = $('#form'), err = $('#err'), compose = () => {
-    const a = $('#ism'), b = $('#xabar'), bad = !a.value.trim() ? a : !b.value.trim() ? b : null;
-    for (const f of [a, b]) f.setAttribute('aria-invalid', f === bad);
-    err.textContent = bad ? s(bad === a ? 'bosh_ism' : 'bosh_xabar') : ''; if (bad) { bad.focus(); return null; }
-    return s('salom').replace('{ism}', a.value.trim()) + '\n\n' + b.value.trim();
-  };
-  // tugma oddiy havola: matn yozilgan sari manzili yangilanadi, shuning uchun bloklanmaydi
-  const send = $('#send'), TG = 'https://t.me/mirodiljon_qosimov'; let last = '';
-  const said = k => { $('#sent').textContent = s(k); V.guest && V.guest.cheer(); };
-  send.addEventListener('click', e => {
-    const m = compose(); if (!m) return e.preventDefault();
-    send.href = TG + '?text=' + encodeURIComponent(m); last = m;
-    setTimeout(() => { form.reset(); send.href = TG; said('ochildi'); }, 400);
-  });
-  form.addEventListener('submit', e => { e.preventDefault(); if ($('#ism').value.trim()) $('#xabar').focus(); else compose(); });
-  $('#copy').addEventListener('click', () => {
-    const m = last && !$('#ism').value && !$('#xabar').value ? last : compose(), no = () => { $('#sent').textContent = s('nusxa_yoq'); }; if (!m) return;
-    try { navigator.clipboard.writeText(m).then(() => said('nusxa'), no); } catch { no(); }
-  });
-  $$('input,textarea', form).forEach(f => { for (const n of ['focus', 'input']) f.addEventListener(n, () => { V.guest && V.guest.watch(f.getBoundingClientRect()); if (f.value.trim()) { f.setAttribute('aria-invalid', 'false'); err.textContent = ''; } }); });
+  /* ---------- Aloqa formasi ---------- */
+  // Xabar server/worker.mjs orqali Telegram botga boradi. “Yuborildi” yozuvi faqat Telegram xabarni qabul qilganda chiqadi, aks holda matn joyida
+  // qoladi va uni Telegram’da ochish taklif qilinadi. Bot ulanmagan joyda (papka, boshqa hosting) tugma boshidanoq xabarni Telegram’da tayyor holda ochadi
+  const contact = (() => {
+    const form = $('#form'), done = $('#done'), fail = $('#fail'), send = $('#send'), via = $('#viaTg'), copied = $('#copied'), tip = $('#form > .note'), F = ['ism', 'tel', 'xabar'].map(id => $('#' + id)), [ism, tel, xabar] = F, TG = via.href, wrong = {};
+    let busy = false, direct = false, why = '', note = '', last = null; const val = f => f.value.trim(), fill = (text, d) => text.replace(/\{(ism|tel)\}/g, (_, k) => d[k]);
+    // 90 123 45 67, 998901234567, +998 (90) 123-45-67 → +998901234567. Raqam to‘liq bo‘lmasa bo‘sh qaytadi (server/worker.mjs da ham shunday)
+    const phone = x => {
+      let d = x.replace(/\D/g, '').replace(/^00/, ''); const local = !x.startsWith('+');
+      if (local && d.length === 9) d = '998' + d; else if (local && d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+      const need = d.startsWith('998') ? [12, 12] : d[0] === '7' ? [11, 11] : [10, 15]; return d[0] !== '0' && d.length >= need[0] && d.length <= need[1] ? '+' + d : '';
+    };
+    const pretty = n => n.replace(/^\+998(\d\d)(\d{3})(\d\d)(\d\d)$/, '+998 $1 $2 $3 $4'), flaw = f => !val(f) ? 'bosh_' + f.id : f === tel && !phone(val(tel)) ? 'xato_tel' : '';
+    function label() {
+      for (const f of F) { const k = wrong[f.id]; $(`#${f.id}X`).textContent = k ? s(k) : ''; f.setAttribute('aria-invalid', !!k); }
+      form.classList.toggle('busy', busy); send.setAttribute('aria-disabled', busy); send.textContent = busy ? s('ketyapti') : t('co_send');
+      form.classList.toggle('direct', direct); via.classList.toggle('alt', !direct); via.textContent = direct ? s('tg_yubor') : t('co_tg'); tip.textContent = direct ? s('tg_izoh') : t('co_note');
+      fail.hidden = !why && !direct; $('p', fail).textContent = why ? s(why) : ''; copied.textContent = note ? s(note) : ''; if (last) $('p', done).textContent = fill(s('yetdi'), last); aim();
+    }
+    const data = () => F.some(flaw) ? null : { ism: val(ism), tel: phone(val(tel)), xabar: val(xabar) }, compose = d => fill(s('salom'), { ...d, tel: pretty(d.tel) }) + '\n\n' + d.xabar;
+    function aim() { const d = data(); via.href = d ? TG + '?text=' + encodeURIComponent(compose(d)) : TG; }
+    // to‘ldirilmagan birinchi maydonga o‘tkazadi; hammasi joyida bo‘lsa yozilganlarni qaytaradi
+    function read() { for (const f of F) wrong[f.id] = flaw(f); const first = F.find(f => wrong[f.id]); label(); if (first) first.focus(); return data(); }
+    const swap = ok => { form.hidden = ok; done.hidden = !ok; (ok ? done : xabar).focus({ preventScroll: true }); (ok ? done : form).scrollIntoView({ block: 'nearest' }); };
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (busy) return; why = note = ''; const d = read(); if (!d) return; if (direct) { via.click(); return; } busy = true; label();
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000); let status = 0, r = {};
+      try { const x = await fetch('api/xabar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, til, sahifa: $('#sahifa').value }), signal: stop.signal }); status = x.status; r = await x.json(); } catch { /* server yo‘q yoki aloqa uzildi */ }
+      clearTimeout(timer); busy = false;
+      if (status === 200 && r && r.ok === true) { last = { ism: d.ism, tel: pretty(d.tel).replace(/ /g, '\u00a0') }; xabar.value = ''; label(); swap(true); V.guest && V.guest.cheer(); }
+      else { why = status === 429 ? 'kop_xabar' : 'ketmadi'; label(); fail.scrollIntoView({ block: 'nearest' }); }
+    });
+    // Enter keyingi bo‘sh maydonga o‘tkazadi
+    form.addEventListener('keydown', e => { const f = e.target; if (e.key !== 'Enter' || f.tagName !== 'INPUT') return; const next = F.find(x => x !== f && !val(x)); if (next) { e.preventDefault(); next.focus(); } });
+    $('#more').addEventListener('click', () => swap(false));
+    tel.addEventListener('blur', () => { const n = phone(val(tel)); if (n) tel.value = pretty(n); });
+    for (const f of F) for (const n of ['focus', 'input']) f.addEventListener(n, () => { V.guest && V.guest.watch(f.getBoundingClientRect()); if (n === 'input') { if (wrong[f.id]) { wrong[f.id] = ''; label(); } else aim(); } });
+    via.addEventListener('click', e => { if (!read()) e.preventDefault(); });
+    $('#copy').addEventListener('click', () => { const d = read(), say = k => { note = k; label(); }; if (!d) return; try { navigator.clipboard.writeText(compose(d)).then(() => say('nusxa'), () => say('nusxa_yoq')); } catch { say('nusxa_yoq'); } });
+    // bot ulanganmi: sahifa birinchi marta surilganda bir marta so‘raladi, forma ko‘ringuncha javobi keladi
+    addEventListener('scroll', () => { (location.protocol === 'file:' ? Promise.resolve({}) : fetch('api/xabar', { method: 'HEAD' })).then(r => r.status !== 204, () => true).then(no => { direct = no; label(); }); }, { once: true, passive: true });
+    return { label };
+  })();
 
   /* ---------- Avtoqo‘ng‘iroq: tezlashtirilgan o‘quv kuni ---------- */
   school = (() => {

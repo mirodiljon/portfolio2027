@@ -21,7 +21,7 @@ const MATN = {
   // Men haqimda
   a_h2: ['Я работаю на пересечении технологий, инженерии и образования', 'I work where technology, engineering and education meet'],
   a_lead: ['Моя цель: превращать технологии в практические решения, создавать новые устройства, разрабатывать программные продукты и формировать у молодого поколения инженерное мышление.', 'My goal is to turn technology into practical solutions, build new devices, develop software products and help young people learn to think like engineers.'],
-  a_g1: ['Технологии', 'Technology'], a_g2: ['Инженерия', 'Engineering'], a_g3: ['Образование', 'Education'],
+  a_g1: ['Технологии', 'Technology'], a_g2: ['Инженерия', 'Engineering'], a_g3: ['Обучение', 'Education'],
   a_who: ['Преподаватель робототехники и IT, MBSI School', 'Robotics and IT teacher, MBSI School'],
   a_p1: ['В разработке ПО работаю над мобильными приложениями с помощью Flutter, Dart, Supabase и современных AI-инструментов для написания кода.', 'In software I work on mobile apps with Flutter, Dart, Supabase and modern AI coding tools.'],
   a_p2: ['В инженерии меня интересуют электронные устройства на Arduino и ESP32, сенсорные системы, автоматизация и IoT-проекты.', 'In engineering I am interested in Arduino and ESP32 devices, sensor systems, automation and IoT projects.'],
@@ -103,10 +103,13 @@ const MATN = {
   ro_n1: ['измеряет расстояния', 'measures distances'], ro_n2: ['строит карту', 'draws the map'], ro_n3h: ['Навигация', 'Navigation'], ro_n3: ['находит путь', 'finds the path'], ro_n4h: ['Управление', 'Control'], ro_n4: ['задаёт скорость', 'sets the speed'], ro_n5h: ['Моторы', 'Motors'], ro_n5: ['едут и сообщают пройденный путь', 'drive and report the distance covered'],
 
   // Aloqa
-  co_h2: ['Давайте создадим вместе что-то стоящее', 'Let’s build something meaningful together'],
+  co_h2: ['Давайте создадим вместе что-\u2060то стоящее', 'Let’s build something meaningful together'],
   co_p: ['Приглашаю к сотрудничеству и новым возможностям в робототехнике, инженерии, программировании и технологических проектах.', 'I am open to collaboration and new opportunities in robotics, engineering, programming and technology projects.'],
-  co_name: ['Ваше имя', 'Your name'], co_msg: ['Ваш проект или предложение', 'Your project or proposal'], co_send: ['Открыть в Telegram', 'Open in Telegram'], co_copy: ['Скопировать', 'Copy message'],
-  co_note: ['Сообщение откроется в Telegram уже готовым, останется нажать «Отправить».', 'The message opens in Telegram ready to go; you press Send there.']
+  co_name: ['Ваше имя', 'Your name'], co_tel: ['Номер телефона', 'Phone number'], co_msg: ['О вашем проекте', 'About your project'], co_send: ['Отправить сообщение', 'Send message'],
+  co_note: ['Сообщение придёт прямо мне в Telegram. На сайте ваши данные не сохраняются.', 'Your message goes straight to my Telegram. The site does not store your details.'],
+  co_tg: ['Открыть в Telegram', 'Open in Telegram'], co_copy: ['Скопировать', 'Copy message'], co_ok: ['Сообщение отправлено', 'Message sent'], co_more: ['Написать ещё', 'Write another message'], co_void: ['Оставьте пустым', 'Leave this empty'],
+  so_h2: ['Социальные сети', 'Social media'], so_kn: ['Telegram-канал', 'Telegram channel'],
+  so_tg: ['Напишите мне', 'Message me'], so_kd: ['О робототехнике', 'About robotics'], so_ig: ['Личная страница', 'My personal page'], so_gh: ['Код моих проектов', 'Code of my projects']
 };
 
 const SOZ = {
@@ -127,11 +130,16 @@ const SOZ = {
     ['Sinaymiz: ko‘prik o‘rtasidan egildi.', 'Испытываем: мост прогнулся посередине.', 'We test it: the bridge sags in the middle.'],
     ['Sababini topib, tayanch qo‘shamiz. Endi mashina o‘tdi.', 'Находим причину и добавляем опору. Теперь машинка проехала.', 'We find the cause and add a support. Now the car crosses.']
   ],
-  bosh_ism: ['Ismingizni yozing.', 'Напишите ваше имя.', 'Please write your name.'], bosh_xabar: ['Xabaringizni yozing.', 'Напишите сообщение.', 'Please write your message.'],
-  salom: ['Salom! Men {ism}.', 'Здравствуйте! Меня зовут {ism}.', 'Hello! My name is {ism}.'],
+  bosh_ism: ['Ismingizni yozing.', 'Напишите ваше имя.', 'Please write your name.'], bosh_xabar: ['Loyihangiz haqida yozing.', 'Расскажите о вашем проекте.', 'Please tell me about your project.'],
+  bosh_tel: ['Telefon raqamingizni yozing.', 'Напишите номер телефона.', 'Please write your phone number.'], xato_tel: ['Raqam to‘liq emas. Masalan: +998\u00a090\u00a0123\u00a045\u00a067', 'Номер неполный. Например: +998\u00a090\u00a0123\u00a045\u00a067', 'This number looks incomplete. Example: +998\u00a090\u00a0123\u00a045\u00a067'],
+  ketyapti: ['Yuborilmoqda', 'Отправляется', 'Sending'], yetdi: ['Rahmat, {ism}. Xabaringiz va {tel} raqamingiz menga yetib keldi.', 'Спасибо, {ism}. Я получил ваше сообщение и номер {tel}.', 'Thank you, {ism}. I have received your message and your number {tel}.'],
+  ketmadi: ['Xabar yuborilmadi. Yozganlaringiz joyida turibdi, ularni Telegram orqali o‘zingiz yuborishingiz mumkin.', 'Сообщение не отправлено. Всё написанное на месте, его можно отправить самостоятельно через Telegram.', 'The message was not sent. Everything you wrote is still here, and you can send it yourself through Telegram.'],
+  tg_yubor: ['Telegram orqali yuborish', 'Отправить через Telegram', 'Send via Telegram'],
+  tg_izoh: ['Xabar Telegramda tayyor holda ochiladi, yuborish tugmasini o‘sha yerda bosasiz.', 'Сообщение откроется в Telegram уже готовым, останется нажать «Отправить».', 'The message opens in Telegram ready to go; you press Send there.'],
+  kop_xabar: ['Ketma-ket juda ko‘p xabar yuborildi. Bir daqiqadan keyin qayta urinib ko‘ring.', 'Слишком много сообщений подряд. Попробуйте ещё раз через минуту.', 'Too many messages in a row. Please try again in a minute.'],
+  salom: ['Salom! Men {ism}. Telefon raqamim: {tel}.', 'Здравствуйте! Меня зовут {ism}. Мой телефон: {tel}.', 'Hello! My name is {ism}. My phone number: {tel}.'],
   nusxa: ['Nusxa olindi. Uni Telegramga joylab yuborishingiz mumkin.', 'Скопировано. Вставьте текст в Telegram и отправьте.', 'Copied. Paste it into Telegram and send.'],
   nusxa_yoq: ['Nusxa olinmadi. Matnni belgilab, o‘zingiz nusxalang.', 'Не удалось скопировать. Выделите текст и скопируйте вручную.', 'Could not copy. Select the text and copy it yourself.'],
-  ochildi: ['Telegram ochilmasa, “Nusxa olish”ni bosing va matnni @mirodiljon_qosimov ga yuboring.', 'Если Telegram не открылся, нажмите «Скопировать» и отправьте текст на @mirodiljon_qosimov.', 'If Telegram did not open, press “Copy message” and send the text to @mirodiljon_qosimov.'],
   oldingi: ['Oldingi loyiha', 'Предыдущий проект', 'Previous project'], soha: ['Yo‘nalish', 'Направление', 'Field'], tex: ['Texnologiyalar', 'Технологии', 'Built with'],
   ortga: ['Barcha loyihalar', 'Все проекты', 'All projects'], keyingi: ['Keyingi loyiha', 'Следующий проект', 'Next project'], kod: ['Kodni GitHub’da ko‘rish', 'Код на GitHub', 'View the code on GitHub'],
   maqsad: ['Maqsad', 'Цель', 'Goal'], tuzilma: ['Tuzilma', 'Структура', 'Structure'], qismlar: ['Rejalashtirilgan komponentlar', 'Планируемые компоненты', 'Planned components'],

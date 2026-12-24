@@ -1,5 +1,5 @@
 // Loyihalar karuseli: strelkalar, nomlar, barmoq bilan surish, klaviatura, loyiha sahifasidan qaytish.
-// node tests/carousel.js [desktop|touch|keys|page|calm|flat]   (yozilmasa hammasi)
+// node tests/carousel.js [desktop|turn|touch|keys|page|calm|flat]   (yozilmasa hammasi)
 'use strict';
 const { open, visit, slide, run } = require('./helper');
 const only = process.argv[2], want = n => !only || only === n;
@@ -19,6 +19,21 @@ const state = p => p.evaluate(() => {
 const rest = async p => { await p.waitForTimeout(120); await p.waitForFunction(() => { const x = document.querySelector('#reel').scrollLeft, same = window.__x === x; window.__n = same ? (window.__n || 0) + 1 : 0; window.__x = x; return window.__n > 4; }, null, { polling: 60, timeout: 8000 }); await p.waitForTimeout(260); };
 
 run('Karusel', async ({ browser, url, ok }) => {
+  if (want('turn')) {
+    // telefon burilganda yoki oyna kengayganda o‘sha loyiha oldinda qoladi. Ba’zan brauzer ro‘yxatni yangi o‘lchamga sayt o‘lchab ulgurmasdan suradi (tez): shunda ham
+    await Promise.all([false, true].map(async tez => {
+      const p = await open(browser, { viewport: { width: 1440, height: 900 }, scenes: false }), bad = []; await visit(p, url); await p.evaluate(() => document.querySelector('#projects').scrollIntoView());
+      for (const i of [1, 6, 8]) {
+        await p.click(`#rail li:nth-child(${i + 1}) button`); await rest(p);
+        for (const [w, h] of [[390, 844], [844, 390], [1440, 900]]) {
+          if (tez) await p.evaluate(i => addEventListener('resize', () => { const box = document.querySelector('#reel'), li = box.children[i]; box.scrollTo({ left: li.offsetLeft - (box.clientWidth - li.offsetWidth) / 2, behavior: 'instant' }); }, { once: true }), i);
+          // oxirgi plastina o‘rtada emas, ro‘yxat oxirida turadi
+          await p.setViewportSize({ width: w, height: h }); await rest(p); const s = await state(p); if (s.at !== i || s.front !== String(i) || (i < s.n - 1 && s.off > 2)) bad.push(`${i}: ${w} da ${s.at}, ${s.off} px`);
+        }
+      }
+      ok('ekran burilganda o‘sha loyiha oldinda' + (tez ? ', brauzer oldin sursa ham' : ''), !bad.length && !p.errors.length, [...bad, ...p.errors].join('; ')); await p.context().close();
+    }));
+  }
   if (want('desktop')) {
     const p = await open(browser, { viewport: { width: 1280, height: 800 } }); await visit(p, url); await slide(p, 'together'); let s = await state(p);
     ok('to‘qqiz loyiha, to‘qqiz nom', s.n === 9 && s.tabs === 9, `${s.n}/${s.tabs}`); ok('birinchisi oldinda', s.at === 0 && s.front === '0' && s.open === '0'); ok('oldingi tugmasi o‘chiq', s.prev === 'true' && s.next === 'false');
