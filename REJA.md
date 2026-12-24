@@ -4,7 +4,11 @@ Bu yerda boshlanmagan, to‘xtatib turilgan yoki sizning qadamingizni kutayotgan
 
 ## Formani botga ulash
 
-Kod tayyor va haqiqiy bot bilan sinalgan: sinov xabari Telegram’ga yetib bordi. Sayt Cloudflare’ga joylanib, bot tokeni va hisob raqami kiritilgach ishlay boshlaydi: qadamlari README dagi “Internetga joylash” bo‘limida.
+Kod tayyor va haqiqiy bot bilan sinalgan: sinov xabari Telegram’ga yetib bordi. 2026-yil 24-dekabrda sayt Cloudflare’ning vaqtinchalik hisobiga joylandi, server haqiqiy manzilda “Tayyor” deb javob berdi. Qolgani:
+
+- Saytni o‘z Cloudflare hisobingizga o‘tkazish va unga GitHub’ni ulash (README dagi “Internetga joylash” bo‘limi).
+- Formani haqiqiy manzildan sinash.
+- Manzil aniq bo‘lgach, `index.html` dagi `og:image` manzilini to‘liq yozish: shunda havola ulashilganda rasm chiqadi.
 
 ## 1. Yorug‘ va tungi rejim aniq farq qilsin
 

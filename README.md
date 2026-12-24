@@ -71,6 +71,15 @@ Sayt Cloudflare Workers’da bepul ishlaydi. Bir marta sozlanadi, keyin `main` g
 
 Token va hisob raqamini repozitoriydagi fayllarga yozmang: ularning joyi faqat Cloudflare’da.
 
+**Sayt Cloudflare hisobingizda allaqachon tursa** (masalan, vaqtinchalik hisobdan o‘tkazib olingan bo‘lsa), uni qaytadan yaratmang, faqat GitHub’ni ulang:
+
+1. **Workers & Pages → portfolio2027 → Settings → Builds → Connect** ni bosing.
+2. GitHub’ga ruxsat bering (faqat shu repozitoriyga berish kifoya), `portfolio2027` repozitoriysini va `main` tarmog‘ini tanlang. Boshqa sozlamalarga tegmang.
+
+Shundan keyin `main` ga tushgan har bir o‘zgarish saytga o‘zi chiqadi. Token va hisob raqami joyida qoladi, ularni qayta kiritish shart emas.
+
+Manzildagi `<hisobingiz>` qismini **Workers & Pages** sahifasida, **Your subdomain** yonidagi **Change** orqali o‘zgartirsa bo‘ladi.
+
 ### 3. Domen
 
 Domen Cloudflare’ga ulangan bo‘lsa, shu loyihada **Settings → Domains & Routes → Add → Custom Domain** orqali qo‘shiladi. Keyin `index.html` dagi `og:image` manzilini to‘liq yozing: `https://domeningiz/img/og.jpg`.
