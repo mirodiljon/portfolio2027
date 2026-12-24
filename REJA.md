@@ -4,7 +4,7 @@ Bu yerda boshlanmagan, to‘xtatib turilgan yoki sizning qadamingizni kutayotgan
 
 ## Formani botga ulash
 
-Kod tayyor va sinalgan. Sayt Cloudflare’ga joylanib, bot tokeni va hisob raqami kiritilgach ishlay boshlaydi: qadamlari README dagi “Internetga joylash” bo‘limida.
+Kod tayyor va haqiqiy bot bilan sinalgan: sinov xabari Telegram’ga yetib bordi. Sayt Cloudflare’ga joylanib, bot tokeni va hisob raqami kiritilgach ishlay boshlaydi: qadamlari README dagi “Internetga joylash” bo‘limida.
 
 ## 1. Yorug‘ va tungi rejim aniq farq qilsin
 

@@ -53,7 +53,7 @@ Sayt Cloudflare Workers’da bepul ishlaydi. Bir marta sozlanadi, keyin `main` g
 ### 1. Bot
 
 1. Telegram’da [@mdev_roBot](https://t.me/mdev_roBot) ni ochib, **Start** ni bosing. Bot faqat Start bosgan odamga yoza oladi.
-2. Tokenni [@BotFather](https://t.me/BotFather) dan oling: `/mybots`, botni tanlang, **API Token**. Token chatda yoki faylda ko‘rinib qolgan bo‘lsa, shu yerda **Revoke current token** ni bosing: eskisi ishlamay qoladi, yangisi beriladi. Bot boshqa joyga ham ulangan bo‘lsa (hozir u [Livegram](https://t.me/LivegramBot)’ga ulangan), yangi tokenni u yerga ham kiriting.
+2. Tokenni [@BotFather](https://t.me/BotFather) dan oling: `/mybots`, botni tanlang, **API Token**. Token chatda yoki faylda ko‘rinib qolgan bo‘lsa, shu yerda **Revoke current token** ni bosing: eskisi ishlamay qoladi, yangisi beriladi. Bot boshqa joyga ham ulangan bo‘lsa (masalan, [Livegram](https://t.me/LivegramBot)’ga), token yangilanganda u yerdagi ulanish uziladi, yangi tokenni u yerga ham kiriting.
 3. Telegram hisobingizning raqamini bilib oling. Uni, masalan, [@userinfobot](https://t.me/userinfobot) ko‘rsatadi (`Id` qatori).
 
 ### 2. Cloudflare
