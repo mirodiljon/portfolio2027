@@ -56,6 +56,8 @@ async function send(request, env) {
 async function check(request, env) {
   if (!env.TELEGRAM_BOT_TOKEN) return 'TELEGRAM_BOT_TOKEN kiritilmagan.';
   if (!env.TELEGRAM_CHAT_ID) return 'TELEGRAM_CHAT_ID kiritilmagan.';
+  // token botning raqami bilan boshlanadi. Shu raqam kiritilsa Telegram “yozmoqda…” belgisini qabul qiladi, xabarni esa yo‘q
+  if (env.TELEGRAM_CHAT_ID.trim() === env.TELEGRAM_BOT_TOKEN.trim().split(':')[0]) return 'TELEGRAM_CHAT_ID ga botning raqami yozilgan. O‘z Telegram hisobingizning raqamini kiriting.';
   if (await crowded(request, env)) return 'Juda ko‘p urinish. Bir daqiqadan keyin qayta oching.';
   // “yozmoqda…” belgisi: xabar yubormasdan, bot shu chatga yoza olishini ko‘rsatadi
   const reply = await telegram(env, 'sendChatAction', { action: 'typing' });
